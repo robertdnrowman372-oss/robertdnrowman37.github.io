@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel Admin — Roberto Martínez Ilustrador</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .admin-tabs { display: flex; gap: 0; border-bottom: 1px solid var(--rm-border); margin-bottom: 0; overflow-x: auto; }
+    .atab { padding: 11px 20px; font-size: 13px; font-weight: 600; color: var(--rm-hint); cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; white-space: nowrap; background: none; border-left: none; border-right: none; border-top: none; transition: all 0.15s; }
+    .atab.active { color: var(--rm-yellow-dark); border-bottom-color: var(--rm-yellow); }
+    .apane { display: none; padding: 20px 0 0; }
+    .apane.active { display: block; }
+    .port-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .port-item { border-radius: var(--r-md); overflow: hidden; border: 1px solid var(--rm-border); background: var(--rm-surface); position: relative; }
+    .port-item-img { width: 100%; height: 130px; object-fit: cover; display: block; }
+    .port-item-ph { width: 100%; height: 130px; display: flex; align-items: center; justify-content: center; }
+    .port-del { position: absolute; top: 8px; right: 8px; width: 28px; height: 28px; background: rgba(220,38,38,0.9); border: none; border-radius: 6px; cursor: pointer; color: #fff; font-size: 14px; display: flex; align-items: center; justify-content: center; }
+    .order-card { border: 1px solid var(--rm-border); border-radius: var(--r-md); padding: 14px; margin-bottom: 10px; }
+    .msg-item { border: 1px solid var(--rm-border); border-radius: var(--r-md); padding: 14px; margin-bottom: 10px; cursor: pointer; transition: background 0.15s; }
+    .msg-item:hover { background: var(--rm-surface2); }
+    .msg-item.unread { border-color: var(--rm-yellow); background: var(--rm-yellow-light); }
+    @media (max-width: 768px) { .port-grid { grid-template-columns: repeat(2, 1fr); } }
+  </style>
+</head>
+<body>
+<div class="app-shell">
+  <div id="sidebar-root"></div>
+  <div class="sidebar-overlay" id="sb-overlay" onclick="closeSidebar()"></div>
+  <div class="main-area">
+    <div id="header-root"></div>
+    <div class="content-scroll" style="flex-direction:column;">
+
+      <div style="margin-bottom:16px;">
+        <div class="page-title">Panel de administración</div>
+        <div class="page-sub">Gestiona el contenido y pedidos de tu plataforma</div>
+      </div>
+
+      <!-- Stats row -->
+      <div class="grid-4" id="stats-row" style="margin-bottom:18px;"></div>
+
+      <div class="card">
+        <div class="admin-tabs">
+          <button class="atab active" onclick="switchTab('portafolio',this)">🖼 Portafolio</button>
+          <button class="atab" onclick="switchTab('logo',this)">🎨 Logo y sitio</button>
+          <button class="atab" onclick="switchTab('comisiones',this)">✏ Comisiones</button>
+          <button class="atab" onclick="switchTab('pedidos',this)">📋 Pedidos</button>
+          <button class="atab" onclick="switchTab('mensajes',this)">✉ Mensajes</button>
+        </div>
+
+        <!-- PORTAFOLIO -->
+        <div class="apane active" id="apane-portafolio">
+          <div class="flex-between" style="margin-bottom:16px;">
+            <div style="font-size:15px;font-weight:700;color:var(--rm-text);">Obras del portafolio</div>
+            <button class="btn-primary" onclick="document.getElementById('add-modal').classList.add('open')">+ Agregar obra</button>
+          </div>
+          <div class="port-grid" id="port-grid"></div>
+          <div id="port-empty" style="display:none;text-align:center;padding:40px;color:var(--rm-muted);font-size:14px;">No hay obras aún. ¡Agrega la primera!</div>
+        </div>
+
+        <!-- LOGO Y SITIO -->
+        <div class="apane" id="apane-logo">
+          <div class="grid-2">
+            <div>
+              <div style="font-size:15px;font-weight:700;color:var(--rm-text);margin-bottom:14px;">Logo del sitio</div>
+              <div style="display:flex;align-items:center;gap:16px;margin-bottom:16px;">
+                <div id="logo-preview" style="width:60px;height:60px;border-radius:50%;background:var(--rm-yellow);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;color:#1a1200;"></div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Texto del logo</label>
+                <input type="text" id="cfg-logotext" class="form-input" maxlength="4" placeholder="RM" />
+              </div>
+            </div>
+            <div>
+              <div style="font-size:15px;font-weight:700;color:var(--rm-text);margin-bottom:14px;">Configuración del sitio</div>
+              <div class="form-group">
+                <label class="form-label">Nombre del sitio</label>
+                <input type="text" id="cfg-sitename" class="form-input" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Título del banner de bienvenida</label>
+                <input type="text" id="cfg-herotitle" class="form-input" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Subtítulo del banner</label>
+                <input type="text" id="cfg-herosub" class="form-input" />
+              </div>
+            </div>
+          </div>
+          <div class="grid-2" style="margin-top:6px;">
+            <div>
+              <div style="font-size:15px;font-weight:700;color:var(--rm-text);margin-bottom:14px;">Disponibilidad de comisiones</div>
+              <div class="form-group">
+                <label class="form-label">Estado de comisiones</label>
+                <select id="cfg-open" class="form-select">
+                  <option value="1">Abiertas</option>
+                  <option value="0">Cerradas</option>
+                </select>
+              </div>
+              <div class="grid-2">
+                <div class="form-group">
+                  <label class="form-label">Slots disponibles</label>
+                  <input type="number" id="cfg-slots-avail" class="form-input" min="0" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Total de slots</label>
+                  <input type="number" id="cfg-slots-total" class="form-input" min="1" />
+                </div>
+              </div>
+            </div>
+          </div>
+          <button class="btn-primary" onclick="guardarConfig()">Guardar configuración</button>
+        </div>
+
+        <!-- COMISIONES -->
+        <div class="apane" id="apane-comisiones">
+          <div style="font-size:15px;font-weight:700;color:var(--rm-text);margin-bottom:16px;">Tipos de comisiones</div>
+          <div id="comm-list"></div>
+        </div>
+
+        <!-- PEDIDOS -->
+        <div class="apane" id="apane-pedidos">
+          <div style="font-size:15px;font-weight:700;color:var(--rm-text);margin-bottom:16px;">Todos los pedidos</div>
+          <div id="orders-list"></div>
+          <div id="orders-empty" style="display:none;text-align:center;padding:40px;color:var(--rm-muted);">No hay pedidos aún.</div>
+        </div>
+
+        <!-- MENSAJES -->
+        <div class="apane" id="apane-mensajes">
+          <div style="font-size:15px;font-weight:700;color:var(--rm-text);margin-bottom:16px;">Mensajes de contacto</div>
+          <div id="msg-list"></div>
+          <div id="msg-empty" style="display:none;text-align:center;padding:40px;color:var(--rm-muted);">No hay mensajes aún.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Add portfolio modal -->
+<div class="modal-overlay" id="add-modal" onclick="maybeCloseModal(event,'add-modal')">
+  <div class="modal-box" style="max-width:520px;">
+    <div style="font-size:18px;font-weight:800;color:var(--rm-text);margin-bottom:16px;">Agregar obra al portafolio</div>
+    <div class="form-group">
+      <label class="form-label">Imagen de la obra *</label>
+      <div class="upload-area" id="img-upload-area" onclick="document.getElementById('port-img').click()">
+        <div id="upload-preview" style="font-size:28px;color:var(--rm-hint);">🖼</div>
+        <div style="font-size:13px;color:var(--rm-muted);margin-top:4px;">Haz clic para seleccionar imagen</div>
+        <div style="font-size:11px;color:var(--rm-hint);margin-top:2px;">PNG, JPG · máx. 5 MB</div>
+        <input type="file" id="port-img" accept="image/*" style="display:none;" onchange="previewImg(this)" />
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="form-group">
+        <label class="form-label">Título *</label>
+        <input type="text" id="p-title" class="form-input" placeholder="Nombre de la obra" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Categoría</label>
+        <select id="p-cat" class="form-select">
+          <option value="sketch">Sketch</option>
+          <option value="full-color">Full color</option>
+          <option value="retrato">Retrato</option>
+          <option value="escena">Escena</option>
+          <option value="stickers">Stickers</option>
+          <option value="personaje">Personaje</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Descripción</label>
+      <textarea id="p-desc" class="form-textarea" style="min-height:70px;" placeholder="Describe brevemente la obra..."></textarea>
+    </div>
+    <div class="grid-2">
+      <div class="form-group">
+        <label class="form-label">Precio de referencia ($)</label>
+        <input type="number" id="p-price" class="form-input" placeholder="500" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Color de fondo (sin imagen)</label>
+        <input type="color" id="p-color" class="form-input" value="#f0e8f5" style="height:42px;padding:4px;" />
+      </div>
+    </div>
+    <div style="display:flex;gap:10px;margin-top:4px;">
+      <button class="btn-primary" onclick="agregarObra()">Agregar al portafolio</button>
+      <button class="btn-secondary" onclick="document.getElementById('add-modal').classList.remove('open')">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Order detail modal -->
+<div class="modal-overlay" id="order-modal" onclick="maybeCloseModal(event,'order-modal')">
+  <div class="modal-box" style="max-width:500px;" id="order-modal-inner"></div>
+</div>
+
+<!-- Message modal -->
+<div class="modal-overlay" id="msg-modal" onclick="maybeCloseModal(event,'msg-modal')">
+  <div class="modal-box" style="max-width:500px;" id="msg-modal-inner"></div>
+</div>
+
+<script src="app.js"></script>
+<script>
+const adminUser = APP.requireAdmin();
+let imgBase64 = null;
+
+if (adminUser) {
+  document.getElementById('sidebar-root').innerHTML = APP.renderSidebar('admin');
+  document.getElementById('header-root').innerHTML = APP.renderHeader();
+  loadStats();
+  loadPortfolio();
+  loadConfig();
+  loadCommissions();
+  loadOrders();
+  loadMessages();
+}
+
+function loadStats() {
+  const orders = APP.getOrders();
+  const portfolio = APP.getPortfolio();
+  const messages = APP.getMessages();
+  const users = APP.getUsers().filter(u => u.role !== 'admin');
+  const revenue = orders.filter(o => o.status !== 'cancelled').reduce((s, o) => s + o.total, 0);
+  document.getElementById('stats-row').innerHTML = [
+    { label: 'Obras en portafolio', value: portfolio.length, icon: '🖼' },
+    { label: 'Pedidos totales', value: orders.length, icon: '📋' },
+    { label: 'Clientes registrados', value: users.length, icon: '👥' },
+    { label: 'Mensajes nuevos', value: messages.filter(m => !m.read).length, icon: '✉' }
+  ].map(s => `
+    <div class="card-sm" style="text-align:center;">
+      <div style="font-size:24px;margin-bottom:6px;">${s.icon}</div>
+      <div style="font-size:24px;font-weight:800;color:var(--rm-text);">${s.value}</div>
+      <div style="font-size:12px;color:var(--rm-muted);">${s.label}</div>
+    </div>`).join('');
+}
+
+function loadPortfolio() {
+  const p = APP.getPortfolio();
+  document.getElementById('port-empty').style.display = p.length ? 'none' : 'block';
+  document.getElementById('port-grid').innerHTML = p.map(item => `
+    <div class="port-item">
+      ${item.image ? `<img src="${item.image}" class="port-item-img" alt="${item.title}" />` : `<div class="port-item-ph" style="background:${item.bgColor||'#f0f0f0'};"><div style="width:44px;height:44px;border-radius:10px;background:rgba(0,0,0,0.1);"></div></div>`}
+      <button class="port-del" onclick="eliminarObra('${item.id}')" title="Eliminar">✕</button>
+      <div style="padding:10px;">
+        <div style="font-size:13px;font-weight:700;color:var(--rm-text);margin-bottom:4px;">${item.title}</div>
+        <div style="display:flex;gap:6px;align-items:center;">
+          <span class="tag">${item.category}</span>
+          ${item.price ? `<span class="price-badge">$${item.price}</span>` : ''}
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function loadConfig() {
+  const cfg = APP.getConfig();
+  document.getElementById('cfg-sitename').value = cfg.siteName || '';
+  document.getElementById('cfg-herotitle').value = cfg.heroTitle || '';
+  document.getElementById('cfg-herosub').value = cfg.heroSubtitle || '';
+  document.getElementById('cfg-open').value = cfg.isOpen ? '1' : '0';
+  document.getElementById('cfg-slots-avail').value = cfg.slotsAvailable || 4;
+  document.getElementById('cfg-slots-total').value = cfg.slotsTotal || 6;
+  document.getElementById('cfg-logotext').value = cfg.logoText || 'RM';
+  document.getElementById('logo-preview').textContent = cfg.logoText || 'RM';
+}
+
+function loadCommissions() {
+  const comms = APP.getCommissions();
+  document.getElementById('comm-list').innerHTML = `
+    <div class="data-table" style="overflow-x:auto;">
+      <table class="data-table" style="width:100%;">
+        <thead><tr><th>Nombre</th><th>Precio</th><th>Entrega</th><th>Estado</th><th>Acción</th></tr></thead>
+        <tbody>
+          ${comms.map(c => `
+            <tr>
+              <td style="font-weight:600;">${c.name}</td>
+              <td><span class="price-badge">$${c.price}</span></td>
+              <td style="color:var(--rm-muted);">${c.deliveryDays} días</td>
+              <td><span class="status-badge ${c.active?'delivered':'cancelled'}">${c.active?'Activa':'Inactiva'}</span></td>
+              <td><button class="btn-sm ${c.active?'btn-danger':'btn-secondary'}" onclick="toggleComm('${c.id}')">${c.active?'Desactivar':'Activar'}</button></td>
+            </tr>`).join('')}
+        </tbody>
+      </table>
+    </div>`;
+}
+
+function toggleComm(id) {
+  const comms = APP.getCommissions().map(c => { if (c.id===id) c.active = !c.active; return c; });
+  APP.saveCommissions(comms);
+  loadCommissions();
+  APP.toast('Estado de comisión actualizado', 'success');
+}
+
+function loadOrders() {
+  const orders = APP.getOrders().slice().reverse();
+  document.getElementById('orders-empty').style.display = orders.length ? 'none' : 'block';
+  const statusOpts = ['pending', 'confirmed', 'in-progress', 'review', 'delivered', 'cancelled'];
+  const statusLabels = { pending: 'Pendiente', confirmed: 'Confirmado', 'in-progress': 'En progreso', review: 'En revisión', delivered: 'Entregado', cancelled: 'Cancelado' };
+  document.getElementById('orders-list').innerHTML = orders.map(o => `
+    <div class="order-card">
+      <div class="flex-between" style="margin-bottom:8px;">
+        <div>
+          <span style="font-size:14px;font-weight:700;color:var(--rm-text);">${o.id}</span>
+          <span style="font-size:12px;color:var(--rm-muted);margin-left:10px;">${o.userName} · ${o.userEmail}</span>
+        </div>
+        <span class="price-badge">$${o.total}</span>
+      </div>
+      <div style="font-size:12px;color:var(--rm-muted);margin-bottom:10px;">${o.items.map(i=>i.name).join(', ')} · ${APP.formatDate(o.createdAt)}</div>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <select class="form-select" style="width:auto;font-size:12px;padding:6px 10px;" onchange="updateStatus('${o.id}', this.value)">
+          ${statusOpts.map(s => `<option value="${s}" ${o.status===s?'selected':''}>${statusLabels[s]}</option>`).join('')}
+        </select>
+        <span class="status-badge ${o.status}">${o.statusLabel}</span>
+      </div>
+    </div>`).join('');
+}
+
+function updateStatus(orderId, status) {
+  const labels = { pending: 'Pendiente de confirmación', confirmed: 'Confirmado', 'in-progress': 'En progreso', review: 'En revisión', delivered: 'Entregado', cancelled: 'Cancelado' };
+  APP.updateOrderStatus(orderId, status, labels[status]);
+  APP.toast('Estado de pedido actualizado', 'success');
+  loadStats();
+}
+
+function loadMessages() {
+  const msgs = APP.getMessages().slice().reverse();
+  document.getElementById('msg-empty').style.display = msgs.length ? 'none' : 'block';
+  document.getElementById('msg-list').innerHTML = msgs.map(m => `
+    <div class="msg-item ${m.read?'':'unread'}" onclick="openMsg('${m.id}')">
+      <div class="flex-between" style="margin-bottom:4px;">
+        <span style="font-size:14px;font-weight:${m.read?'600':'700'};color:var(--rm-text);">${m.name}</span>
+        <span style="font-size:11px;color:var(--rm-hint);">${APP.timeAgo(m.createdAt)}</span>
+      </div>
+      <div style="font-size:13px;font-weight:${m.read?'500':'700'};color:var(--rm-text);margin-bottom:3px;">${m.subject}</div>
+      <div style="font-size:12px;color:var(--rm-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${m.message}</div>
+    </div>`).join('');
+}
+
+function openMsg(id) {
+  const msgs = APP.getMessages();
+  const m = msgs.find(x => x.id === id);
+  if (!m) return;
+  APP.markMessageRead(id);
+  document.getElementById('msg-modal-inner').innerHTML = `
+    <div style="font-size:18px;font-weight:800;color:var(--rm-text);margin-bottom:4px;">${m.subject}</div>
+    <div style="font-size:13px;color:var(--rm-muted);margin-bottom:16px;">De: <strong>${m.name}</strong> (${m.email}) · ${APP.formatDate(m.createdAt)}</div>
+    <div style="font-size:14px;color:var(--rm-text);line-height:1.7;margin-bottom:20px;">${m.message}</div>
+    <a href="mailto:${m.email}?subject=Re: ${m.subject}"><button class="btn-primary">Responder por correo</button></a>
+    <button class="btn-secondary" style="margin-left:10px;" onclick="document.getElementById('msg-modal').classList.remove('open')">Cerrar</button>`;
+  document.getElementById('msg-modal').classList.add('open');
+  loadMessages();
+  loadStats();
+  document.getElementById('header-root').innerHTML = APP.renderHeader();
+}
+
+async function previewImg(input) {
+  const file = input.files[0];
+  if (!file) return;
+  imgBase64 = await APP.fileToBase64(file);
+  document.getElementById('upload-preview').innerHTML = `<img src="${imgBase64}" style="width:100%;max-height:160px;object-fit:contain;border-radius:8px;" />`;
+}
+
+function agregarObra() {
+  const title = document.getElementById('p-title').value.trim();
+  if (!title) { APP.toast('El título es obligatorio.', 'error'); return; }
+  APP.addPortfolioItem({
+    title,
+    category: document.getElementById('p-cat').value,
+    description: document.getElementById('p-desc').value.trim(),
+    price: parseInt(document.getElementById('p-price').value) || null,
+    bgColor: document.getElementById('p-color').value,
+    image: imgBase64,
+    tags: [document.getElementById('p-cat').value]
+  });
+  imgBase64 = null;
+  document.getElementById('add-modal').classList.remove('open');
+  document.getElementById('p-title').value = '';
+  document.getElementById('p-desc').value = '';
+  document.getElementById('p-price').value = '';
+  document.getElementById('upload-preview').innerHTML = '🖼';
+  loadPortfolio();
+  loadStats();
+  APP.toast('Obra agregada al portafolio', 'success');
+}
+
+function eliminarObra(id) {
+  if (!confirm('¿Eliminar esta obra del portafolio?')) return;
+  APP.deletePortfolioItem(id);
+  loadPortfolio();
+  loadStats();
+  APP.toast('Obra eliminada', 'info');
+}
+
+function guardarConfig() {
+  APP.saveConfig({
+    siteName: document.getElementById('cfg-sitename').value.trim(),
+    heroTitle: document.getElementById('cfg-herotitle').value.trim(),
+    heroSubtitle: document.getElementById('cfg-herosub').value.trim(),
+    isOpen: document.getElementById('cfg-open').value === '1',
+    slotsAvailable: parseInt(document.getElementById('cfg-slots-avail').value) || 4,
+    slotsTotal: parseInt(document.getElementById('cfg-slots-total').value) || 6,
+    logoText: document.getElementById('cfg-logotext').value.trim() || 'RM'
+  });
+  document.getElementById('header-root').innerHTML = APP.renderHeader();
+  APP.toast('Configuración guardada. Recarga el sitio para ver los cambios.', 'success');
+}
+
+function switchTab(tab, btn) {
+  document.querySelectorAll('.atab').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.apane').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('apane-' + tab).classList.add('active');
+}
+
+function maybeCloseModal(e, id) { if (e.target === document.getElementById(id)) document.getElementById(id).classList.remove('open'); }
+function closeSidebar() { const sb=document.getElementById('sidebar'); const ov=document.getElementById('sb-overlay'); if(sb)sb.classList.remove('open'); if(ov)ov.classList.remove('open'); }
+APP.toggleSidebar = function() { const sb=document.getElementById('sidebar'); const ov=document.getElementById('sb-overlay'); if(sb)sb.classList.toggle('open'); if(ov)ov.classList.toggle('open'); };
+</script>
+</body>
+</html>

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mi cuenta — Roberto Martínez Ilustrador</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .avatar-upload { width: 90px; height: 90px; border-radius: 50%; background: var(--rm-yellow); display: flex; align-items: center; justify-content: center; font-size: 32px; font-weight: 800; color: #1a1200; position: relative; cursor: pointer; overflow: hidden; flex-shrink: 0; }
+    .avatar-upload img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+    .avatar-upload-overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.4); display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.2s; border-radius: 50%; }
+    .avatar-upload:hover .avatar-upload-overlay { opacity: 1; }
+    .tab-nav { display: flex; gap: 0; border-bottom: 1px solid var(--rm-border); margin-bottom: 20px; }
+    .tab-btn { padding: 10px 20px; font-size: 13px; font-weight: 600; color: var(--rm-hint); cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; transition: all 0.15s; background: none; border-left: none; border-right: none; border-top: none; }
+    .tab-btn.active { color: var(--rm-yellow-dark); border-bottom-color: var(--rm-yellow); }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+  </style>
+</head>
+<body>
+<div class="app-shell">
+  <div id="sidebar-root"></div>
+  <div class="sidebar-overlay" id="sb-overlay" onclick="closeSidebar()"></div>
+  <div class="main-area">
+    <div id="header-root"></div>
+    <div class="content-scroll">
+      <div class="main-col">
+
+        <!-- Profile header -->
+        <div class="card">
+          <div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap;">
+            <div class="avatar-upload" id="avatar-wrap" onclick="document.getElementById('avatar-input').click()">
+              <span id="avatar-initials"></span>
+              <img id="avatar-img" style="display:none;" />
+              <div class="avatar-upload-overlay"><span style="color:#fff;font-size:22px;">📷</span></div>
+              <input type="file" id="avatar-input" accept="image/*" style="display:none;" onchange="updateAvatar(this)" />
+            </div>
+            <div>
+              <div id="profile-name" style="font-size:22px;font-weight:800;color:var(--rm-text);"></div>
+              <div id="profile-email" style="font-size:13px;color:var(--rm-muted);"></div>
+              <div id="profile-role" style="font-size:12px;margin-top:4px;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="card">
+          <div class="tab-nav">
+            <button class="tab-btn active" onclick="switchTab('perfil',this)">Perfil</button>
+            <button class="tab-btn" onclick="switchTab('seguridad',this)">Seguridad</button>
+            <button class="tab-btn" onclick="switchTab('pedidos',this)">Mis pedidos</button>
+          </div>
+
+          <!-- Perfil tab -->
+          <div class="tab-pane active" id="tab-perfil">
+            <div class="grid-2">
+              <div class="form-group">
+                <label class="form-label">Nombre completo</label>
+                <input type="text" id="u-name" class="form-input" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Correo electrónico</label>
+                <input type="email" id="u-email" class="form-input" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Biografía / Sobre ti</label>
+              <textarea id="u-bio" class="form-textarea" placeholder="Cuéntame un poco sobre ti..."></textarea>
+            </div>
+            <div class="grid-2">
+              <div class="form-group">
+                <label class="form-label" style="display:flex;align-items:center;gap:6px;">
+                  <span style="width:18px;height:18px;border-radius:5px;background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fd5949 45%,#d6249f 60%,#285AEB 90%);display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">
+                    <svg viewBox="0 0 24 24" fill="white" width="10" height="10"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                  </span>
+                  Instagram
+                </label>
+                <input type="text" id="u-instagram" class="form-input" placeholder="@usuario" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" style="display:flex;align-items:center;gap:6px;">
+                  <span style="width:18px;height:18px;border-radius:5px;background:#000;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">
+                    <svg viewBox="0 0 24 24" fill="white" width="10" height="10"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.73-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                  </span>
+                  Twitter / X
+                </label>
+                <input type="text" id="u-twitter" class="form-input" placeholder="@usuario" />
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="form-group">
+                <label class="form-label" style="display:flex;align-items:center;gap:6px;">
+                  <span style="width:18px;height:18px;border-radius:5px;background:#BD081C;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">
+                    <svg viewBox="0 0 24 24" fill="white" width="10" height="10"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.19 6.84 9.5-.09-.82-.17-2.08.04-2.97.18-.78 1.17-4.98 1.17-4.98s-.3-.6-.3-1.49c0-1.39.81-2.43 1.81-2.43.85 0 1.26.64 1.26 1.4 0 .86-.55 2.15-.83 3.34-.24 1.01.5 1.83 1.49 1.83 1.79 0 3.16-1.88 3.16-4.6 0-2.41-1.73-4.09-4.2-4.09-2.86 0-4.54 2.15-4.54 4.37 0 .86.33 1.78.75 2.28.08.1.09.19.07.29-.08.34-.27 1.07-.3 1.22-.05.21-.17.26-.39.16-1.45-.67-2.22-2.78-2.22-4.47 0-3.65 2.65-7 7.67-7 4.02 0 7.15 2.87 7.15 6.71 0 4.01-2.53 7.24-6.04 7.24-1.18 0-2.29-.61-2.67-1.34l-.72 2.74c-.26.99-.96 2.23-1.43 2.99.54.16 1.1.25 1.68.25 5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg>
+                  </span>
+                  Pinterest
+                </label>
+                <input type="text" id="u-pinterest" class="form-input" placeholder="@usuario" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" style="display:flex;align-items:center;gap:6px;">
+                  <span style="width:18px;height:18px;border-radius:5px;background:#1769FF;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">
+                    <svg viewBox="0 0 24 24" fill="white" width="10" height="10"><path d="M8.5 8.3c.1-.2.2-.4.3-.6.2-.4.3-.7.3-1.1 0-.6-.2-1.1-.6-1.5-.4-.4-.9-.6-1.6-.6H3v10h4.1c.7 0 1.2-.2 1.6-.5.4-.4.6-.9.6-1.5 0-.6-.2-1.1-.6-1.4-.3-.3-.8-.5-1.4-.6.4-.2.7-.4.9-.7zM5.2 5.4h1.7c.4 0 .7.1.9.2.2.1.3.3.3.6 0 .7-.4 1-.9 1.1H5.2V5.4zm2.2 6.8c-.3.2-.7.3-1.2.3H5.2v-2.5h1.9c.5 0 .9.1 1.2.3.3.2.4.6.4 1 0 .4-.1.8-.4 1.1zM19.8 8.6c-.5-.5-1.2-.8-2.1-.8-.7 0-1.3.2-1.8.5-.5.3-.8.7-1.1 1.2-.3.5-.4 1-.4 1.6h4.2c0-.5.2-1 .5-1.3.3-.3.8-.4 1.3-.4.5 0 .9.2 1.2.4.3.3.5.6.5 1.1 0 .4-.2.8-.5 1.2-.3.3-.8.6-1.4.8-.7.2-1.4.4-2.1.6-.7.2-1.2.5-1.6 1-.4.5-.6 1.1-.6 1.9 0 .7.2 1.3.6 1.8.4.5 1 .9 1.7 1.1.7.3 1.5.4 2.3.4 1 0 1.9-.2 2.7-.6.8-.4 1.4-1 1.8-1.7l-1.7-1c-.2.4-.6.8-1.1 1.1-.5.3-1.1.4-1.9.4-.7 0-1.2-.1-1.6-.3-.4-.2-.6-.5-.6-.9 0-.3.1-.6.3-.8.2-.2.5-.4 1-.6.4-.2.9-.3 1.5-.4.6-.2 1.2-.4 1.8-.7.6-.3 1.1-.6 1.5-1.2.4-.6.6-1.2.6-2 0-.7-.2-1.4-.6-1.8-.4-.5-.9-.9-1.6-1.1-.7-.3-1.5-.4-2.4-.4-.9 0-1.7.2-2.4.6-.7.4-1.3.9-1.7 1.6l1.7 1c.3-.6.8-.9 1.3-1.2.5-.3 1.1-.4 1.7-.4.7 0 1.2.1 1.6.4.4.2.6.6.6.9 0 .4-.1.7-.3.9-.2.2-.6.4-1.1.5-.6.2-1.2.4-1.8.6-.7.2-1.3.5-1.8.9-.5.4-.8.9-.9 1.6-.1.7.1 1.4.5 2.1.4.6 1 .9 1.8 1.1.8.2 1.7.3 2.6.3 1.1 0 2.1-.2 3-.6.8-.4 1.5-1 2-1.7l-1.7-1.1c-.2.4-.7.8-1.1 1-.5.3-1.2.4-2 .4-.7 0-1.3-.2-1.7-.4-.4-.2-.7-.6-.7-1.1 0-.3.1-.6.4-.8.3-.3.8-.5 1.4-.7.5-.2 1.1-.3 1.8-.5.7-.2 1.4-.4 2-.7.6-.3 1.1-.6 1.4-1 .3-.4.4-.8.4-1.3 0-.5-.1-1-.4-1.3-.3-.4-.7-.7-1.2-.9-.5-.2-1.1-.3-1.8-.3-.8 0-1.5.2-2.1.6-.6.4-1.1 1-1.3 1.8z"/></svg>
+                  </span>
+                  Behance
+                </label>
+                <input type="text" id="u-behance" class="form-input" placeholder="@usuario" />
+              </div>
+            </div>
+            <button class="btn-primary" onclick="guardarPerfil()">Guardar cambios</button>
+          </div>
+
+          <!-- Seguridad tab -->
+          <div class="tab-pane" id="tab-seguridad">
+            <div class="form-group">
+              <label class="form-label">Contraseña actual</label>
+              <input type="password" id="s-current" class="form-input" placeholder="••••••••" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Nueva contraseña</label>
+              <input type="password" id="s-new" class="form-input" placeholder="Mínimo 6 caracteres" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Confirmar nueva contraseña</label>
+              <input type="password" id="s-confirm" class="form-input" placeholder="Repite la contraseña" />
+            </div>
+            <button class="btn-primary" onclick="cambiarPass()">Cambiar contraseña</button>
+            <div class="divider"></div>
+            <div style="padding:16px;background:#FEF3C7;border:1px solid #FDE68A;border-radius:var(--r-md);">
+              <div style="font-size:13px;font-weight:700;color:#92400E;margin-bottom:4px;">⚠ Zona de peligro</div>
+              <div style="font-size:12px;color:#92400E;margin-bottom:12px;">Al cerrar sesión serás redirigido al inicio.</div>
+              <button class="btn-danger" onclick="APP.logout()">Cerrar sesión</button>
+            </div>
+          </div>
+
+          <!-- Pedidos tab -->
+          <div class="tab-pane" id="tab-pedidos">
+            <div id="orders-list"></div>
+            <div id="orders-empty" style="display:none;text-align:center;padding:40px 20px;">
+              <div style="font-size:40px;margin-bottom:10px;">📋</div>
+              <div style="font-size:15px;font-weight:700;color:var(--rm-text);">Sin pedidos aún</div>
+              <div style="font-size:13px;color:var(--rm-muted);margin-top:6px;margin-bottom:16px;">¡Haz tu primera comisión!</div>
+              <a href="comisiones.html"><button class="btn-primary">Ver comisiones →</button></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="right-panel">
+        <div class="card-sm">
+          <div class="card-title">Resumen de cuenta</div>
+          <div class="order-row"><span>Pedidos totales</span><span id="stat-orders" style="font-weight:700;color:var(--rm-text);">0</span></div>
+          <div class="order-row"><span>Total gastado</span><span id="stat-spent" style="font-weight:700;color:var(--rm-text);">$0</span></div>
+          <div class="order-row"><span>Tipo de cuenta</span><span id="stat-role" style="font-weight:700;color:var(--rm-text);"></span></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script>
+let user = APP.requireAuth();
+if (user) {
+  document.getElementById('sidebar-root').innerHTML = APP.renderSidebar('');
+  document.getElementById('header-root').innerHTML = APP.renderHeader();
+  fillForm();
+  loadOrders();
+}
+
+function fillForm() {
+  user = APP.getCurrentUser();
+  document.getElementById('profile-name').textContent = user.name;
+  document.getElementById('profile-email').textContent = user.email;
+  document.getElementById('profile-role').innerHTML = `<span class="status-badge ${user.role==='admin'?'in-progress':'delivered'}">${user.role==='admin'?'Administrador':'Cliente'}</span>`;
+  document.getElementById('u-name').value = user.name || '';
+  document.getElementById('u-email').value = user.email || '';
+  document.getElementById('u-bio').value = user.bio || '';
+  document.getElementById('u-instagram').value = (user.social&&user.social.instagram) || '';
+  document.getElementById('u-twitter').value = (user.social&&user.social.twitter) || '';
+  document.getElementById('stat-role').textContent = user.role==='admin'?'Administrador':'Cliente';
+  document.getElementById('avatar-initials').textContent = user.name.substring(0,2).toUpperCase();
+  if (user.avatar) {
+    document.getElementById('avatar-img').src = user.avatar;
+    document.getElementById('avatar-img').style.display = 'block';
+    document.getElementById('avatar-initials').style.display = 'none';
+  }
+}
+
+function loadOrders() {
+  const orders = APP.getMyOrders();
+  document.getElementById('stat-orders').textContent = orders.length;
+  document.getElementById('stat-spent').textContent = APP.formatPrice(orders.reduce((s,o)=>s+o.total,0));
+  document.getElementById('orders-empty').style.display = orders.length ? 'none' : 'block';
+  const statusMap = { pending:'pending', confirmed:'in-progress', 'in-progress':'in-progress', review:'review', delivered:'delivered', cancelled:'cancelled' };
+  document.getElementById('orders-list').innerHTML = orders.slice().reverse().map(o => `
+    <div style="padding:14px;border:1px solid var(--rm-border);border-radius:var(--r-md);margin-bottom:10px;">
+      <div class="flex-between" style="margin-bottom:6px;">
+        <span style="font-size:14px;font-weight:700;color:var(--rm-text);">${o.id}</span>
+        <span class="status-badge ${statusMap[o.status]||'pending'}">${o.statusLabel}</span>
+      </div>
+      <div style="font-size:12px;color:var(--rm-muted);margin-bottom:6px;">${o.items.map(i=>i.name).join(', ')}</div>
+      <div class="flex-between">
+        <span style="font-size:12px;color:var(--rm-hint);">${APP.formatDate(o.createdAt)}</span>
+        <span class="price-badge">${APP.formatPrice(o.total)}</span>
+      </div>
+    </div>`).join('');
+}
+
+function switchTab(tab, btn) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('tab-' + tab).classList.add('active');
+}
+
+async function updateAvatar(input) {
+  const file = input.files[0];
+  if (!file) return;
+  const b64 = await APP.fileToBase64(file);
+  APP.updateUser({ avatar: b64 });
+  document.getElementById('avatar-img').src = b64;
+  document.getElementById('avatar-img').style.display = 'block';
+  document.getElementById('avatar-initials').style.display = 'none';
+  document.getElementById('header-root').innerHTML = APP.renderHeader();
+  APP.toast('Avatar actualizado', 'success');
+}
+
+function guardarPerfil() {
+  const name = document.getElementById('u-name').value.trim();
+  const email = document.getElementById('u-email').value.trim();
+  if (!name || !email) { APP.toast('Nombre y correo son obligatorios.', 'error'); return; }
+  APP.updateUser({ name, email, bio: document.getElementById('u-bio').value.trim(), social: { instagram: document.getElementById('u-instagram').value.trim(), twitter: document.getElementById('u-twitter').value.trim() }});
+  fillForm();
+  document.getElementById('header-root').innerHTML = APP.renderHeader();
+  APP.toast('Perfil actualizado correctamente', 'success');
+}
+
+function cambiarPass() {
+  const current = document.getElementById('s-current').value;
+  const newP = document.getElementById('s-new').value;
+  const confirm = document.getElementById('s-confirm').value;
+  if (!current || !newP || !confirm) { APP.toast('Completa todos los campos.', 'error'); return; }
+  if (newP !== confirm) { APP.toast('Las contraseñas no coinciden.', 'error'); return; }
+  if (newP.length < 6) { APP.toast('Mínimo 6 caracteres.', 'error'); return; }
+  const users = APP.getUsers();
+  const u = users.find(x => x.id === user.id);
+  if (!u || u.password !== current) { APP.toast('Contraseña actual incorrecta.', 'error'); return; }
+  APP.updateUser({ password: newP });
+  document.getElementById('s-current').value = '';
+  document.getElementById('s-new').value = '';
+  document.getElementById('s-confirm').value = '';
+  APP.toast('Contraseña actualizada correctamente', 'success');
+}
+
+function closeSidebar() { const sb=document.getElementById('sidebar'); const ov=document.getElementById('sb-overlay'); if(sb)sb.classList.remove('open'); if(ov)ov.classList.remove('open'); }
+APP.toggleSidebar = function() { const sb=document.getElementById('sidebar'); const ov=document.getElementById('sb-overlay'); if(sb)sb.classList.toggle('open'); if(ov)ov.classList.toggle('open'); };
+</script>
+</body>
+</html>

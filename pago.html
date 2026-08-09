@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pago — Roberto Martínez Ilustrador</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="app-shell">
+  <div id="sidebar-root"></div>
+  <div class="sidebar-overlay" id="sb-overlay" onclick="closeSidebar()"></div>
+  <div class="main-area">
+    <div id="header-root"></div>
+    <div class="content-scroll">
+      <div class="main-col">
+
+        <!-- Stepper -->
+        <div class="card" style="padding:16px 24px;">
+          <div style="display:flex;align-items:center;gap:0;">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <div style="width:30px;height:30px;border-radius:50%;background:var(--rm-yellow);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#1a1200;">✓</div>
+              <span style="font-size:13px;font-weight:700;color:var(--rm-text);">Carrito</span>
+            </div>
+            <div style="flex:1;height:1px;background:var(--rm-border);margin:0 16px;"></div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <div style="width:30px;height:30px;border-radius:50%;background:var(--rm-yellow);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#1a1200;">2</div>
+              <span style="font-size:13px;font-weight:700;color:var(--rm-text);">Pago</span>
+            </div>
+            <div style="flex:1;height:1px;background:var(--rm-border);margin:0 16px;"></div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <div style="width:30px;height:30px;border-radius:50%;background:var(--rm-surface2);border:1px solid var(--rm-border);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:var(--rm-hint);">3</div>
+              <span style="font-size:13px;color:var(--rm-hint);">Confirmación</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Order info form -->
+        <div class="card">
+          <div class="card-title">Información del pedido</div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label">Nombre completo *</label>
+              <input type="text" id="f-name" class="form-input" placeholder="Tu nombre" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Correo electrónico *</label>
+              <input type="email" id="f-email" class="form-input" placeholder="correo@ejemplo.com" />
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label">País / Región</label>
+              <input type="text" id="f-country" class="form-input" placeholder="México" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Red social (opcional)</label>
+              <input type="text" id="f-social" class="form-input" placeholder="@usuario_instagram" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Descripción del pedido *</label>
+            <textarea id="f-desc" class="form-textarea" style="min-height:100px;" placeholder="Describe tu personaje: apariencia, ropa, expresión, estilo, colores favoritos, fondo deseado..."></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Referencias visuales</label>
+            <div class="upload-area" onclick="document.getElementById('ref-files').click()">
+              <div style="font-size:28px;color:var(--rm-hint);margin-bottom:6px;">↑</div>
+              <div style="font-size:13px;color:var(--rm-muted);">Arrastra imágenes aquí o haz clic para subir</div>
+              <div style="font-size:11px;color:var(--rm-hint);margin-top:4px;">PNG, JPG · máx. 5 MB · hasta 5 archivos</div>
+              <input type="file" id="ref-files" multiple accept="image/*" style="display:none;" onchange="showFiles(this)" />
+            </div>
+            <div id="file-list" style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;"></div>
+          </div>
+        </div>
+
+        <!-- Payment method -->
+        <div class="card">
+          <div class="card-title">Método de pago</div>
+          <div class="pay-option selected" onclick="selPago(this)" data-method="paypal">
+            <div class="pay-radio on"></div>
+            <div style="flex:1;"><div class="pay-label">💳 PayPal</div><div class="pay-sub">Pago seguro con cuenta PayPal o tarjeta de crédito</div></div>
+            <span style="font-size:11px;font-weight:700;color:var(--rm-yellow-dark);background:var(--rm-yellow-light);padding:3px 9px;border-radius:20px;">Recomendado</span>
+          </div>
+          <div class="pay-option" onclick="selPago(this)" data-method="mercadopago">
+            <div class="pay-radio"></div>
+            <div><div class="pay-label">🟡 Mercado Pago</div><div class="pay-sub">Disponible en México, Argentina, Colombia y más</div></div>
+          </div>
+          <div class="pay-option" onclick="selPago(this)" data-method="applepay">
+            <div class="pay-radio"></div>
+            <div><div class="pay-label">🍎 Apple Pay</div><div class="pay-sub">Pago rápido desde dispositivos Apple</div></div>
+          </div>
+          <div class="pay-option" onclick="selPago(this)" data-method="patreon">
+            <div class="pay-radio"></div>
+            <div><div class="pay-label">🎨 Patreon</div><div class="pay-sub">Exclusivo para suscriptores Premium o superior</div></div>
+          </div>
+          <div style="margin-top:16px;padding:14px;background:var(--rm-surface2);border-radius:var(--r-md);">
+            <label style="display:flex;align-items:flex-start;gap:10px;cursor:pointer;">
+              <input type="checkbox" id="terms-check" style="margin-top:3px;accent-color:var(--rm-yellow-dark);" />
+              <span style="font-size:12px;color:var(--rm-muted);line-height:1.5;">He leído y acepto los <strong style="color:var(--rm-yellow-dark);">Términos y Condiciones</strong>, incluyendo política de revisiones, tiempos de entrega y uso de las obras.</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <aside class="right-panel">
+        <div class="card-sm" id="order-summary"></div>
+        <div class="card-sm">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+            <div style="width:12px;height:12px;border-radius:50%;background:#34D399;"></div>
+            <span style="font-size:13px;font-weight:700;color:var(--rm-text);">Pago 100% seguro</span>
+          </div>
+          <div style="font-size:12px;color:var(--rm-muted);">Cifrado SSL 256 bits. No guardamos información de tarjeta.</div>
+        </div>
+        <div class="card-sm">
+          <div class="card-title">¿Tienes dudas?</div>
+          <div style="font-size:12px;color:var(--rm-muted);margin-bottom:10px;">Contáctame antes de confirmar.</div>
+          <a href="contacto.html"><button class="btn-secondary btn-block btn-sm">Ir a contacto →</button></a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<!-- Success modal -->
+<div class="modal-overlay" id="success-modal">
+  <div class="modal-box" style="text-align:center;">
+    <div style="font-size:56px;margin-bottom:12px;">🎉</div>
+    <div style="font-size:22px;font-weight:800;color:var(--rm-text);margin-bottom:8px;">¡Pedido confirmado!</div>
+    <div id="order-id-msg" style="font-size:14px;color:var(--rm-muted);margin-bottom:8px;"></div>
+    <div style="font-size:13px;color:var(--rm-muted);margin-bottom:24px;line-height:1.6;">Recibirás una notificación con los detalles. Roberto comenzará a trabajar pronto. 🎨</div>
+    <a href="dashboard.html"><button class="btn-primary btn-block btn-lg">Ir al inicio</button></a>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script>
+const user = APP.requireAuth();
+let selectedMethod = 'paypal';
+
+if (user) {
+  document.getElementById('sidebar-root').innerHTML = APP.renderSidebar('');
+  document.getElementById('header-root').innerHTML = APP.renderHeader();
+  // Pre-fill user info
+  document.getElementById('f-name').value = user.name || '';
+  document.getElementById('f-email').value = user.email || '';
+  renderSummary();
+}
+
+function renderSummary() {
+  const cart = APP.getCart();
+  const total = APP.getCartTotal();
+  document.getElementById('order-summary').innerHTML = `
+    <div class="card-title">Resumen final</div>
+    ${cart.map(i=>`<div class="total-row"><span>${i.name}</span><span style="color:var(--rm-text);">${APP.formatPrice(i.price)}</span></div>`).join('')}
+    <div class="divider"></div>
+    <div class="total-row bold"><span>Total</span><span>${APP.formatPrice(total)}</span></div>
+    <div style="height:14px;"></div>
+    <button class="btn-primary btn-block btn-lg" onclick="confirmar()">✓ Confirmar pedido</button>
+    <a href="carrito.html"><button class="btn-outline">← Volver al carrito</button></a>`;
+}
+
+function selPago(el) {
+  document.querySelectorAll('.pay-option').forEach(o => { o.classList.remove('selected'); o.querySelector('.pay-radio').classList.remove('on'); });
+  el.classList.add('selected');
+  el.querySelector('.pay-radio').classList.add('on');
+  selectedMethod = el.dataset.method;
+}
+
+function showFiles(input) {
+  const fl = document.getElementById('file-list');
+  fl.innerHTML = Array.from(input.files).map(f => `<span class="tag">📎 ${f.name}</span>`).join('');
+}
+
+function confirmar() {
+  const name = document.getElementById('f-name').value.trim();
+  const email = document.getElementById('f-email').value.trim();
+  const desc = document.getElementById('f-desc').value.trim();
+  const terms = document.getElementById('terms-check').checked;
+  if (!name || !email) { APP.toast('Por favor completa tu nombre y correo.', 'error'); return; }
+  if (!desc) { APP.toast('Por favor describe tu pedido.', 'error'); return; }
+  if (!terms) { APP.toast('Debes aceptar los términos y condiciones.', 'error'); return; }
+  if (!APP.getCart().length) { APP.toast('Tu carrito está vacío.', 'error'); return; }
+  const order = APP.createOrder({ description: desc, paymentMethod: selectedMethod, buyerName: name, buyerEmail: email });
+  document.getElementById('order-id-msg').textContent = `Pedido ${order.id} por ${APP.formatPrice(order.total)}`;
+  document.getElementById('success-modal').classList.add('open');
+}
+
+function closeSidebar() { const sb=document.getElementById('sidebar'); const ov=document.getElementById('sb-overlay'); if(sb)sb.classList.remove('open'); if(ov)ov.classList.remove('open'); }
+APP.toggleSidebar = function() { const sb=document.getElementById('sidebar'); const ov=document.getElementById('sb-overlay'); if(sb)sb.classList.toggle('open'); if(ov)ov.classList.toggle('open'); };
+</script>
+</body>
+</html>

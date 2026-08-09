@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sidebar Component Demo — Roberto Martínez Ilustrador</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* Demo-specific styles */
+    body {
+      background: var(--rm-bg);
+    }
+
+    .demo-container {
+      display: flex;
+      height: 100vh;
+    }
+
+    .demo-content {
+      flex: 1;
+      margin-left: var(--sidebar-w);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .demo-header {
+      background: var(--rm-surface);
+      border-bottom: 1px solid var(--rm-border);
+      padding: 24px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .demo-header h1 {
+      margin: 0;
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--rm-text);
+      margin-bottom: 8px;
+    }
+
+    .demo-header p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--rm-muted);
+    }
+
+    .demo-main {
+      flex: 1;
+      overflow-y: auto;
+      padding: 32px;
+    }
+
+    .section {
+      background: var(--rm-surface);
+      border-radius: var(--r-lg);
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .section h2 {
+      margin: 0 0 16px 0;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--rm-text);
+    }
+
+    .section-sub {
+      font-size: 13px;
+      color: var(--rm-muted);
+      margin-bottom: 20px;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .feature-item {
+      display: flex;
+      gap: 12px;
+    }
+
+    .feature-icon {
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--rm-yellow-light);
+      border-radius: 6px;
+      color: var(--rm-yellow-dark);
+      flex-shrink: 0;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .feature-text {
+      font-size: 13px;
+      color: var(--rm-text);
+    }
+
+    .code-block {
+      background: #1a1a1a;
+      color: #e0e0e0;
+      padding: 16px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-family: 'Courier New', monospace;
+      font-size: 12px;
+      line-height: 1.6;
+      margin-top: 12px;
+    }
+
+    .code-block code {
+      color: #e0e0e0;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--rm-yellow);
+      color: #1a1200;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .status-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .status-card {
+      background: var(--rm-surface2);
+      border: 1px solid var(--rm-border);
+      border-radius: 8px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .status-card .label {
+      font-size: 11px;
+      color: var(--rm-muted);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      font-weight: 600;
+    }
+
+    .status-card .value {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--rm-text);
+    }
+
+    @media (max-width: 768px) {
+      .demo-content {
+        margin-left: 0;
+      }
+
+      .feature-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .status-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-container">
+    <!-- Sidebar -->
+    <div id="sidebar-root"></div>
+    <div class="sidebar-overlay" id="sb-overlay" onclick="closeSidebar()"></div>
+
+    <!-- Main Content -->
+    <div class="demo-content">
+      <!-- Header -->
+      <div class="demo-header">
+        <button class="hamburger-btn" onclick="toggleSidebar()" aria-label="Menú" style="display: none;">
+          <div class="ham-line"></div>
+          <div class="ham-line"></div>
+          <div class="ham-line"></div>
+        </button>
+        <h1>Sidebar Component Demo</h1>
+        <p>Diseño moderno y funcional para tu portafolio de ilustración</p>
+      </div>
+
+      <!-- Main Content -->
+      <div class="demo-main">
+        <!-- Features Section -->
+        <div class="section">
+          <span class="badge">✨ NUEVO</span>
+          <h2>Características del Nuevo Sidebar</h2>
+          <p class="section-sub">
+            Un menú completamente rediseñado con enfoque en usabilidad, accesibilidad y diseño moderno.
+          </p>
+
+          <div class="feature-grid">
+            <div class="feature-item">
+              <div class="feature-icon">✓</div>
+              <div class="feature-text">Diseño moderno y profesional</div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon">✓</div>
+              <div class="feature-text">Totalmente responsivo</div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon">✓</div>
+              <div class="feature-text">Secciones de perfil mejoradas</div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon">✓</div>
+              <div class="feature-text">Animaciones fluidas</div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon">✓</div>
+              <div class="feature-text">Iconos SVG integrados</div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon">✓</div>
+              <div class="feature-text">Accesibilidad WCAG</div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon">✓</div>
+              <div class="feature-text">Fácil de personalizar</div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon">✓</div>
+              <div class="feature-text">Sin dependencias externas</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Profile Section -->
+        <div class="section">
+          <h2>Sección de Perfil</h2>
+          <p class="section-sub">
+            La parte superior del sidebar muestra el perfil del usuario con avatar circular, nombre y título.
+          </p>
+          <div class="feature-grid">
+            <div class="feature-item">
+              <div class="feature-icon">📷</div>
+              <div class="feature-text">Avatar circular con gradiente amarillo</div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon">👤</div>
+              <div class="feature-text">Nombre del usuario personalizado</div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon">✍️</div>
+              <div class="feature-text">Título: "Ilustrador"</div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon">🔗</div>
+              <div class="feature-text">Clickeable para ir a perfil</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Menu Items -->
+        <div class="section">
+          <h2>Elementos del Menú</h2>
+          <p class="section-sub">
+            Cinco opciones principales con iconos en colores diferentes, más panel admin para administradores.
+          </p>
+          <div class="feature-grid">
+            <div class="feature-item">
+              <div class="feature-icon" style="background: #A78BFA; color: white;">🏠</div>
+              <div class="feature-text"><strong>Inicio</strong> - Panel principal</div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon" style="background: #34D399; color: white;">🎨</div>
+              <div class="feature-text"><strong>Portafolio</strong> - Galería de obras</div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon" style="background: var(--rm-yellow); color: #1a1200;">✓</div>
+              <div class="feature-text"><strong>Comisiones</strong> - Solicitar comisión</div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon" style="background: #60A5FA; color: white;">🛒</div>
+              <div class="feature-text"><strong>Carrito</strong> - Con contador de items</div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon" style="background: #F87171; color: white;">✉️</div>
+              <div class="feature-text"><strong>Contacto</strong> - Formulario de contacto</div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon" style="background: #FB923C; color: white;">⚙️</div>
+              <div class="feature-text"><strong>Admin</strong> - Panel (admin only)</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Responsive Behavior -->
+        <div class="section">
+          <h2>Comportamiento Responsivo</h2>
+          <p class="section-sub">
+            Adaptable a diferentes tamaños de pantalla con comportamientos específicos.
+          </p>
+          <div class="status-grid">
+            <div class="status-card">
+              <div class="label">Desktop</div>
+              <div class="value">1024px+</div>
+              <p style="font-size: 11px; color: var(--rm-muted); margin-top: 8px;">Siempre visible</p>
+            </div>
+            <div class="status-card">
+              <div class="label">Tablet</div>
+              <div class="value">768-1024px</div>
+              <p style="font-size: 11px; color: var(--rm-muted); margin-top: 8px;">Visible, compacto</p>
+            </div>
+            <div class="status-card">
+              <div class="label">Mobile</div>
+              <div class="value">480-768px</div>
+              <p style="font-size: 11px; color: var(--rm-muted); margin-top: 8px;">Toggle con botón</p>
+            </div>
+            <div class="status-card">
+              <div class="label">Pequeño</div>
+              <div class="value">&lt;480px</div>
+              <p style="font-size: 11px; color: var(--rm-muted); margin-top: 8px;">Extra compacto</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Customization -->
+        <div class="section">
+          <h2>Cómo Personalizar</h2>
+          <p class="section-sub">
+            El sidebar es completamente personalizable mediante variables CSS.
+          </p>
+
+          <h3 style="font-size: 14px; font-weight: 700; margin-top: 20px; margin-bottom: 10px;">1. Cambiar Colores</h3>
+          <div class="code-block"><code>/* En styles.css, sección :root */
+:root {
+  --rm-yellow: #FFD23F;           /* Color principal */
+  --rm-yellow-light: #FFF9E6;     /* Hover state */
+  --rm-yellow-dark: #D4A015;      /* Active state */
+}</code></div>
+
+          <h3 style="font-size: 14px; font-weight: 700; margin-top: 20px; margin-bottom: 10px;">2. Cambiar Ancho del Sidebar</h3>
+          <div class="code-block"><code>/* En styles.css, sección :root */
+:root {
+  --sidebar-w: 230px;  /* Ancho del sidebar */
+}</code></div>
+
+          <h3 style="font-size: 14px; font-weight: 700; margin-top: 20px; margin-bottom: 10px;">3. Agregar Nuevo Elemento de Menú</h3>
+          <div class="code-block"><code>/* En app.js, función renderSidebar() */
+&lt;a href="nueva-pagina.html" class="nav-item" title="Descripción"&gt;
+  &lt;svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor"&gt;
+    &lt;path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/&gt;
+  &lt;/svg&gt;
+  &lt;span class="nav-label"&gt;Nueva página&lt;/span&gt;
+&lt;/a&gt;</code></div>
+        </div>
+
+        <!-- Implementation -->
+        <div class="section">
+          <h2>Implementación en Páginas</h2>
+          <p class="section-sub">
+            Todas tus páginas ya tienen el sidebar implementado. Aquí te muestro cómo usarlo.
+          </p>
+
+          <h3 style="font-size: 14px; font-weight: 700; margin-top: 20px; margin-bottom: 10px;">Estructura HTML</h3>
+          <div class="code-block"><code>&lt;div id="sidebar-root"&gt;&lt;/div&gt;
+&lt;div class="sidebar-overlay" id="sb-overlay" onclick="closeSidebar()"&gt;&lt;/div&gt;</code></div>
+
+          <h3 style="font-size: 14px; font-weight: 700; margin-top: 20px; margin-bottom: 10px;">Renderizar Sidebar</h3>
+          <div class="code-block"><code>// En el script de la página:
+document.getElementById('sidebar-root').innerHTML = 
+  APP.renderSidebar('comisiones');  // Pasa el item activo</code></div>
+
+          <h3 style="font-size: 14px; font-weight: 700; margin-top: 20px; margin-bottom: 10px;">Valores Válidos para "activeItem"</h3>
+          <div class="code-block"><code>'inicio'     → Página de inicio
+'portafolio' → Página de portafolio
+'comisiones' → Página de comisiones
+'carrito'    → Página de carrito
+'contacto'   → Página de contacto
+'admin'      → Panel de administración</code></div>
+        </div>
+
+        <!-- Browser Support -->
+        <div class="section">
+          <h2>Compatibilidad de Navegadores</h2>
+          <p class="section-sub">
+            El sidebar funciona en todos los navegadores modernos.
+          </p>
+          <div class="feature-grid">
+            <div class="feature-item">
+              <div class="feature-icon" style="background: #34A0DA;">✓</div>
+              <div class="feature-text">Chrome/Edge 90+</div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon" style="background: #E34C26;">✓</div>
+              <div class="feature-text">Firefox 88+</div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon" style="background: #555;">✓</div>
+              <div class="feature-text">Safari 14+</div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon" style="background: #3DDC84;">✓</div>
+              <div class="feature-text">Mobile Browsers</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tips -->
+        <div class="section">
+          <h2>Consejos & Trucos</h2>
+          <div class="feature-grid">
+            <div class="feature-item">
+              <div class="feature-icon">💡</div>
+              <div class="feature-text">Usa F12 para probar el responsive design</div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon">💡</div>
+              <div class="feature-text">Prueba el hamburger en dispositivos móviles</div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon">💡</div>
+              <div class="feature-text">Siempre pasa el "activeItem" correcto</div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon">💡</div>
+              <div class="feature-text">Personaliza colores en :root de CSS</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="section" style="background: linear-gradient(135deg, var(--rm-yellow-light) 0%, #FFFBF0 100%);">
+          <h2 style="color: var(--rm-yellow-dark);">✅ ¡Listo para usar!</h2>
+          <p style="color: var(--rm-muted);">
+            Tu nuevo sidebar está completamente implementado y funcional en todas las páginas.
+            El diseño es moderno, responsive y accesible. ¡Disfruta tu nuevo menú!
+          </p>
+          <div style="display: flex; gap: 12px; margin-top: 16px;">
+            <a href="dashboard.html" style="text-decoration: none;">
+              <button class="btn-primary">Ir al Inicio →</button>
+            </a>
+            <a href="comisiones.html" style="text-decoration: none;">
+              <button class="btn-secondary">Ver Comisiones →</button>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Render the sidebar
+    const mockUser = {
+      name: 'Roberto Martínez Ilustrador',
+      role: 'admin'
+    };
+
+    // Mock APP for demo
+    window.APP = window.APP || {
+      getCurrentUser: () => mockUser,
+      getCart: () => [],
+      renderSidebar: function(activeItem) {
+        const user = this.getCurrentUser();
+        const isAdmin = user && user.role === 'admin';
+
+        const avatarHtml = user.avatar
+          ? `<img src="${user.avatar}" alt="Avatar" />`
+          : `<span>${user ? user.name.substring(0, 2).toUpperCase() : 'RM'}</span>`;
+
+        return `
+          <aside class="sidebar" id="sidebar">
+            <div class="sidebar-profile">
+              <div class="profile-avatar" onclick="window.location='cuenta.html'" title="Ver perfil">
+                ${avatarHtml}
+              </div>
+              <div class="profile-info">
+                <div class="profile-name">${user ? user.name : 'Roberto Martínez'}</div>
+                <div class="profile-title">Ilustrador</div>
+              </div>
+            </div>
+
+            <nav>
+              <a href="dashboard.html" class="nav-item ${activeItem === 'inicio' ? 'active' : ''}" title="Ir a inicio">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+                </svg>
+                <span class="nav-label">Inicio</span>
+              </a>
+
+              <a href="portafolio.html" class="nav-item ${activeItem === 'portafolio' ? 'active' : ''}" title="Ver portafolio">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+                </svg>
+                <span class="nav-label">Portafolio</span>
+              </a>
+
+              <a href="comisiones.html" class="nav-item ${activeItem === 'comisiones' ? 'active' : ''}" title="Ver comisiones">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                </svg>
+                <span class="nav-label">Comisiones</span>
+              </a>
+
+              <a href="carrito.html" class="nav-item ${activeItem === 'carrito' ? 'active' : ''}" title="Ver carrito">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/>
+                </svg>
+                <span class="nav-label">Carrito</span>
+              </a>
+
+              <a href="contacto.html" class="nav-item ${activeItem === 'contacto' ? 'active' : ''}" title="Contactar">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                </svg>
+                <span class="nav-label">Contacto</span>
+              </a>
+
+              ${isAdmin ? `
+                <div class="nav-divider"></div>
+                <a href="admin.html" class="nav-item nav-admin ${activeItem === 'admin' ? 'active' : ''}" title="Panel de administración">
+                  <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.62l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.09-.47 0-.59.22L2.74 8.87c-.12.21-.08.48.1.62l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.62l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.48-.1-.62l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/>
+                  </svg>
+                  <span class="nav-label">Admin</span>
+                </a>
+              ` : ''}
+            </nav>
+
+            <div class="sidebar-cta">
+              <a href="comisiones.html">
+                <button class="btn-cta" title="Ir a comisiones">+ Hacer pedido</button>
+              </a>
+            </div>
+          </aside>`;
+      }
+    };
+
+    // Render sidebar
+    document.getElementById('sidebar-root').innerHTML = APP.renderSidebar('inicio');
+
+    // Toggle sidebar
+    function toggleSidebar() {
+      const sb = document.getElementById('sidebar');
+      const ov = document.getElementById('sb-overlay');
+      if (sb) sb.classList.toggle('open');
+      if (ov) ov.classList.toggle('open');
+    }
+
+    function closeSidebar() {
+      const sb = document.getElementById('sidebar');
+      const ov = document.getElementById('sb-overlay');
+      if (sb) sb.classList.remove('open');
+      if (ov) ov.classList.remove('open');
+    }
+
+    // Show hamburger on mobile
+    function updateHamburger() {
+      const ham = document.querySelector('.hamburger-btn');
+      if (window.innerWidth <= 768) {
+        ham.style.display = 'flex';
+      } else {
+        ham.style.display = 'none';
+        closeSidebar();
+      }
+    }
+
+    window.addEventListener('resize', updateHamburger);
+    updateHamburger();
+  </script>
+</body>
+</html>

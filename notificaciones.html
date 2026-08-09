@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Notificaciones — Roberto Martínez Ilustrador</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="app-shell">
+  <div id="sidebar-root"></div>
+  <div class="sidebar-overlay" id="sb-overlay" onclick="closeSidebar()"></div>
+  <div class="main-area">
+    <div id="header-root"></div>
+    <div class="content-scroll" style="justify-content:center;">
+      <div style="flex:1;max-width:700px;display:flex;flex-direction:column;gap:16px;">
+        <div class="flex-between">
+          <div>
+            <div class="page-title">Notificaciones</div>
+            <div class="page-sub" id="notif-count-label"></div>
+          </div>
+          <button class="btn-secondary btn-sm" onclick="markAllRead()">Marcar todo como leído</button>
+        </div>
+        <div id="notifs-list"></div>
+        <div id="notifs-empty" style="display:none;text-align:center;padding:60px 20px;">
+          <div style="font-size:48px;margin-bottom:12px;">🔔</div>
+          <div style="font-size:16px;font-weight:700;color:var(--rm-text);">Sin notificaciones</div>
+          <div style="font-size:13px;color:var(--rm-muted);margin-top:6px;">Te avisaremos cuando haya novedades</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script>
+const user = APP.requireAuth();
+if (user) {
+  document.getElementById('sidebar-root').innerHTML = APP.renderSidebar('');
+  document.getElementById('header-root').innerHTML = APP.renderHeader();
+  renderNotifs();
+}
+
+function renderNotifs() {
+  const notifs = APP.getNotifications();
+  const unread = notifs.filter(n => !n.read).length;
+  document.getElementById('notif-count-label').textContent = unread > 0 ? `${unread} sin leer` : 'Todo leído';
+  document.getElementById('notifs-empty').style.display = notifs.length ? 'none' : 'block';
+  const typeColors = { success: '#34D399', info: '#60A5FA', warning: '#F5C842', error: '#F87171' };
+  document.getElementById('notifs-list').innerHTML = notifs.map(n => `
+    <div class="notif-item ${n.read ? '' : 'unread'}" style="margin-bottom:10px;">
+      <div class="notif-dot ${n.read ? 'read' : (n.type||'info')}" style="background:${n.read ? 'var(--rm-hint)' : (typeColors[n.type]||'#60A5FA')};margin-top:4px;"></div>
+      <div style="flex:1;">
+        <div style="font-size:14px;font-weight:${n.read?'500':'700'};color:var(--rm-text);margin-bottom:3px;">${n.title}</div>
+        <div style="font-size:13px;color:var(--rm-muted);margin-bottom:4px;">${n.message}</div>
+        <div style="font-size:11px;color:var(--rm-hint);">${APP.timeAgo(n.createdAt)}</div>
+      </div>
+      ${!n.read ? `<div style="width:8px;height:8px;border-radius:50%;background:#60A5FA;flex-shrink:0;margin-top:6px;"></div>` : ''}
+    </div>`).join('') || '';
+}
+
+function markAllRead() {
+  APP.markAllRead();
+  document.getElementById('header-root').innerHTML = APP.renderHeader();
+  renderNotifs();
+  APP.toast('Todas las notificaciones marcadas como leídas', 'success');
+}
+
+function closeSidebar() { const sb=document.getElementById('sidebar'); const ov=document.getElementById('sb-overlay'); if(sb)sb.classList.remove('open'); if(ov)ov.classList.remove('open'); }
+APP.toggleSidebar = function() { const sb=document.getElementById('sidebar'); const ov=document.getElementById('sb-overlay'); if(sb)sb.classList.toggle('open'); if(ov)ov.classList.toggle('open'); };
+</script>
+</body>
+</html>

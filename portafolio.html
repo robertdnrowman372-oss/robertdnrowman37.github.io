@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portafolio — Roberto Martínez Ilustrador</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .gallery-item { border-radius: var(--r-md); overflow: hidden; border: 1px solid var(--rm-border); background: var(--rm-surface); cursor: pointer; position: relative; transition: transform 0.15s, box-shadow 0.15s; }
+    .gallery-item:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+    .gallery-item:hover .item-overlay { opacity: 1; }
+
+    .item-overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.45); display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.2s; gap: 8px; }
+    .overlay-title { color: #fff; font-size: 14px; font-weight: 700; text-align: center; padding: 0 12px; }
+    .overlay-btn { padding: 7px 16px; background: var(--rm-yellow); color: #1a1200; font-size: 12px; font-weight: 700; border: none; border-radius: 8px; cursor: pointer; }
+
+    /* 🔥 MEJORA DE IMÁGENES */
+    .gi-img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s;
+    }
+
+    .gallery-item:hover .gi-img {
+      transform: scale(1.05);
+    }
+
+    .gi-placeholder { width: 100%; height: 200px; display: flex; align-items: center; justify-content: center; }
+    .gi-body { padding: 12px; background: var(--rm-surface); }
+    .gi-title { font-size: 13px; font-weight: 700; color: var(--rm-text); margin-bottom: 6px; }
+
+    /* Modal */
+    .img-modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 600; align-items: center; justify-content: center; }
+    .img-modal.open { display: flex; }
+    .img-modal-inner { background: var(--rm-surface); border-radius: var(--r-xl); max-width: 700px; width: 94%; max-height: 90vh; overflow-y: auto; }
+    .img-modal-img { width: 100%; max-height: 420px; object-fit: cover; border-radius: var(--r-xl) var(--r-xl) 0 0; display: block; }
+    .img-modal-ph { width: 100%; height: 300px; display: flex; align-items: center; justify-content: center; border-radius: var(--r-xl) var(--r-xl) 0 0; }
+    .img-modal-body { padding: 20px 24px 24px; }
+
+    @media (max-width: 768px) { .gallery-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 480px) { .gallery-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<div class="app-shell">
+  <div id="sidebar-root"></div>
+  <div class="sidebar-overlay" id="sb-overlay" onclick="closeSidebar()"></div>
+  <div class="main-area">
+    <div id="header-root"></div>
+    <div class="content-scroll">
+      <div class="main-col">
+        <div class="card">
+          <div class="flex-between" style="margin-bottom:16px;">
+            <div>
+              <div class="page-title">Portafolio</div>
+              <div class="page-sub">Ilustraciones y proyectos recientes</div>
+            </div>
+          </div>
+
+          <div class="filter-row" style="margin-bottom:20px;" id="filter-row">
+            <div class="filter-chip active" onclick="filtrar('todos',this)">Todos</div>
+            <div class="filter-chip" onclick="filtrar('sketch',this)">Sketch</div>
+            <div class="filter-chip" onclick="filtrar('full-color',this)">Full color</div>
+            <div class="filter-chip" onclick="filtrar('personaje',this)">Personaje</div>
+            <div class="filter-chip" onclick="filtrar('escena',this)">Escena</div>
+            <div class="filter-chip" onclick="filtrar('retrato',this)">Retrato</div>
+            <div class="filter-chip" onclick="filtrar('stickers',this)">Stickers</div>
+          </div>
+
+          <div class="gallery-grid" id="gallery"></div>
+
+          <div id="empty-msg" style="display:none;text-align:center;padding:48px 20px;">
+            <div style="font-size:48px;margin-bottom:12px;">🎨</div>
+            <div style="font-size:15px;font-weight:700;color:var(--rm-text);">No hay obras en esta categoría</div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="right-panel">
+        <div class="card-sm">
+          <div class="card-title">Estadísticas</div>
+          <div class="order-row"><span>Obras en portafolio</span><span id="stat-total" style="font-weight:700;color:var(--rm-text);">0</span></div>
+          <div class="order-row"><span>Clientes satisfechos</span><span style="font-weight:700;color:var(--rm-text);">94+</span></div>
+          <div class="order-row"><span>Calificación</span><span style="font-weight:700;color:var(--rm-text);">⭐ 4.9</span></div>
+          <div class="order-row"><span>Años activo</span><span style="font-weight:700;color:var(--rm-text);">6</span></div>
+        </div>
+
+        <div class="card-sm">
+          <div class="card-title">Estilos disponibles</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            <div class="tag">Anime</div><div class="tag">Realismo</div><div class="tag">Semi-real</div>
+            <div class="tag">Chibi</div><div class="tag">Cartoon</div><div class="tag">Fantasy</div>
+            <div class="tag">Sci-Fi</div><div class="tag">Lineart</div>
+          </div>
+        </div>
+
+        <div class="card-sm">
+          <div class="card-title">¿Te gustó algo?</div>
+          <div style="font-size:12px;color:var(--rm-muted);margin-bottom:12px;">Solicita algo similar con tu propio personaje</div>
+          <a href="comisiones.html"><button class="btn-primary btn-block">Ver comisiones →</button></a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<!-- Modal -->
+<div class="img-modal" id="img-modal" onclick="closeModal(event)">
+  <div class="img-modal-inner">
+    <div id="modal-content"></div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script>
+const user = APP.requireAuth();
+let currentFilter = 'todos';
+let portfolio = [];
+
+if (user) {
+  document.getElementById('sidebar-root').innerHTML = APP.renderSidebar('portafolio');
+  document.getElementById('header-root').innerHTML = APP.renderHeader();
+  portfolio = APP.getPortfolio();
+  document.getElementById('stat-total').textContent = portfolio.length;
+  renderGallery();
+}
+
+function filtrar(cat, chip) {
+  document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+  chip.classList.add('active');
+  currentFilter = cat;
+  renderGallery();
+}
+
+function renderGallery() {
+  const filtered = currentFilter === 'todos' ? portfolio : portfolio.filter(p => p.category === currentFilter || (p.tags && p.tags.includes(currentFilter)));
+  const grid = document.getElementById('gallery');
+  document.getElementById('empty-msg').style.display = filtered.length ? 'none' : 'block';
+
+  grid.innerHTML = filtered.map(p => `
+    <div class="gallery-item" onclick="openModal('${p.id}')">
+      ${p.image ? `<img src="${p.image}" class="gi-img" alt="${p.title}" />` : `<div class="gi-placeholder" style="background:${p.bgColor||'#f0f0f0'};"></div>`}
+      <div class="item-overlay">
+        <div class="overlay-title">${p.title}</div>
+        <div class="overlay-btn">Ver detalles</div>
+      </div>
+      <div class="gi-body">
+        <div class="gi-title">${p.title}</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <span class="tag">${p.category}</span>
+          ${p.price ? `<span class="price-badge">$${p.price}</span>` : ''}
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function openModal(id) {
+  const p = portfolio.find(x => x.id === id);
+  if (!p) return;
+
+  document.getElementById('modal-content').innerHTML = `
+    ${p.image ? `<img src="${p.image}" class="img-modal-img" />` : `<div class="img-modal-ph"></div>`}
+    <div class="img-modal-body">
+      <div style="font-size:20px;font-weight:800;color:var(--rm-text);">${p.title}</div>
+      <div style="font-size:13px;color:var(--rm-muted);">${p.description||''}</div>
+    </div>`;
+
+  document.getElementById('img-modal').classList.add('open');
+}
+
+function closeModal(e) {
+  if (!e || e.target === document.getElementById('img-modal')) {
+    document.getElementById('img-modal').classList.remove('open');
+  }
+}
+</script>
+</body>
+</html>

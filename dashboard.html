@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inicio — Roberto Martínez Ilustrador</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="app-shell">
+  <div id="sidebar-root"></div>
+  <div class="sidebar-overlay" id="sb-overlay" onclick="closeSidebar()"></div>
+
+  <div class="main-area">
+    <div id="header-root"></div>
+
+    <div class="content-scroll">
+      <div class="main-col">
+
+        <!-- Welcome banner -->
+        <div class="welcome-banner" id="welcome-banner">
+          <div class="welcome-text">
+            <div class="welcome-pill">Estudio creativo premium</div>
+            <h2 id="welcome-title">Bienvenido a Roberto Martínez Ilustrador</h2>
+            <p id="welcome-sub">Comisiones personalizadas de ilustración digital</p>
+          </div>
+          <a href="comisiones.html"><button class="btn-primary btn-lg">Solicitar comisión</button></a>
+        </div>
+
+        <!-- Portfolio highlights -->
+        <div class="card">
+          <div class="flex-between" style="margin-bottom:14px;">
+            <div class="card-title" style="margin:0;">Trabajos destacados</div>
+            <a href="portafolio.html" style="font-size:12px;color:var(--rm-yellow-dark);font-weight:700;">Ver todo →</a>
+          </div>
+          <div class="grid-3" id="portfolio-grid"></div>
+        </div>
+
+        <!-- How it works -->
+        <div class="card">
+          <div class="card-title">¿Cómo funciona?</div>
+          <div class="grid-4">
+            <div class="step-card"><div class="step-num">1</div><div class="step-label">Envía tu idea</div><div class="step-desc">Describe tu personaje o concepto</div></div>
+            <div class="step-card"><div class="step-num">2</div><div class="step-label">Elige tu tipo</div><div class="step-desc">Selecciona estilo y formato</div></div>
+            <div class="step-card"><div class="step-num">3</div><div class="step-label">Realiza el pago</div><div class="step-desc">PayPal, MercadoPago y más</div></div>
+            <div class="step-card"><div class="step-num">4</div><div class="step-label">Recibe tu arte</div><div class="step-desc">Entrega digital en alta resolución</div></div>
+          </div>
+        </div>
+
+        <!-- Testimonials -->
+        <div class="card">
+          <div class="card-title">Lo que dicen los clientes</div>
+          <div class="grid-3">
+            <div class="review-card"><div class="stars">★★★★★</div><div class="review-text">"Superó mis expectativas, muy detallado y a tiempo."</div><div class="reviewer">— Alejandra G.</div></div>
+            <div class="review-card"><div class="stars">★★★★★</div><div class="review-text">"El mejor ilustrador que he contratado. 100% recomendado."</div><div class="reviewer">— Carlos M.</div></div>
+            <div class="review-card"><div class="stars">★★★★★</div><div class="review-text">"Arte increíble, capturó exactamente lo que quería."</div><div class="reviewer">— Sofía R.</div></div>
+          </div>
+        </div>
+
+        <!-- Payment methods -->
+        <div class="card">
+          <div class="card-title">Métodos de pago aceptados</div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+            <!-- PayPal -->
+            <div class="pay-brand-badge">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="#003087"><path d="M20.067 8.478c.492.315.844.825.983 1.39.357 1.47-.57 3.138-2.055 3.78-.622.27-1.332.39-2.095.39h-.52a.79.79 0 0 0-.78.666l-.028.15-.44 2.794-.014.07a.79.79 0 0 1-.78.666H12.24a.47.47 0 0 1-.464-.538l.612-3.877.018-.12a.47.47 0 0 1 .464-.4h.292c2.607 0 4.645-1.06 5.24-4.124.23-1.183.112-2.17-.374-2.867zm-1.578-1.086c-.122-.018-.246-.034-.375-.047a8.5 8.5 0 0 0-1.29-.094H13.18a.79.79 0 0 0-.78.666L11.43 13.9l-.02.126a.47.47 0 0 0 .464.538h1.702c.386 0 .713-.28.78-.666l.44-2.794.028-.15a.79.79 0 0 1 .78-.666h.52c2.147 0 3.828-.872 4.32-3.393.205-1.055.1-1.937-.375-2.553z"/><path d="M8.14 4.25H4.21a.79.79 0 0 0-.78.666L1.8 16.38a.47.47 0 0 0 .464.538h2.067l.518-3.29-.016.1a.79.79 0 0 1 .78-.666h1.626c3.19 0 5.688-1.296 6.415-5.045.022-.11.04-.217.057-.323-.182-.097-.38-.18-.594-.247a8.38 8.38 0 0 0-2.198-.257H8.14z"/></svg>
+              <span>PayPal</span>
+            </div>
+            <!-- Mercado Pago -->
+            <div class="pay-brand-badge">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="#00B1EA"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248-2.89 5.504a.75.75 0 0 1-.663.398H9.99a.75.75 0 0 1-.663-1.102l2.89-5.504A.75.75 0 0 1 12.88 7.5h3.018a.75.75 0 0 1 .664 1.102v-.354z"/></svg>
+              <span>Mercado Pago</span>
+            </div>
+            <!-- Apple Pay -->
+            <div class="pay-brand-badge">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="#1a1a1a"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.7 9.05 7.4c1.28.07 2.16.68 2.9.69.85-.2 1.67-.79 2.78-.84 1.62-.09 2.93.77 3.63 1.93-2.85 1.82-2.38 5.64.44 7.11-.57 1.24-1.12 2.47-1.75 3-.44.38-.88.74-1.72.99H17zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg>
+              <span>Apple Pay</span>
+            </div>
+            <!-- Patreon -->
+            <div class="pay-brand-badge">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="#FF424D"><path d="M14.82 2.41c3.96 0 7.18 3.24 7.18 7.21 0 3.96-3.22 7.18-7.18 7.18-3.97 0-7.21-3.22-7.21-7.18 0-3.97 3.24-7.21 7.21-7.21M2 21.6h3.5V2.41H2V21.6z"/></svg>
+              <span>Patreon</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Redes sociales -->
+        <div class="card">
+          <div class="card-title">Sígueme en redes</div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <a href="https://www.instagram.com/robertomartinezilustrador03/" target="_blank" class="social-pill" style="--sc:#E1306C;">
+              <svg viewBox="0 0 24 24" fill="white" width="15" height="15"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+              Instagram
+            </a>
+            <a href="https://x.com/abyssdigitalcat" target="_blank" class="social-pill" style="--sc:#000000;">
+              <svg viewBox="0 0 24 24" fill="white" width="15" height="15"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.73-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+              Twitter / X
+            </a>
+            <a href="https://pin.it/12OpmbyIB" target="_blank" class="social-pill" style="--sc:#BD081C;">
+              <svg viewBox="0 0 24 24" fill="white" width="15" height="15"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.19 6.84 9.5-.09-.82-.17-2.08.04-2.97.18-.78 1.17-4.98 1.17-4.98s-.3-.6-.3-1.49c0-1.39.81-2.43 1.81-2.43.85 0 1.26.64 1.26 1.4 0 .86-.55 2.15-.83 3.34-.24 1.01.5 1.83 1.49 1.83 1.79 0 3.16-1.88 3.16-4.6 0-2.41-1.73-4.09-4.2-4.09-2.86 0-4.54 2.15-4.54 4.37 0 .86.33 1.78.75 2.28.08.1.09.19.07.29-.08.34-.27 1.07-.3 1.22-.05.21-.17.26-.39.16-1.45-.67-2.22-2.78-2.22-4.47 0-3.65 2.65-7 7.67-7 4.02 0 7.15 2.87 7.15 6.71 0 4.01-2.53 7.24-6.04 7.24-1.18 0-2.29-.61-2.67-1.34l-.72 2.74c-.26.99-.96 2.23-1.43 2.99.54.16 1.1.25 1.68.25 5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg>
+              Pinterest
+            </a>
+            <a href="https://www.behance.net/gallery/250764463/Portafolio-profesional" target="_blank" class="social-pill" style="--sc:#1769FF;">
+              <svg viewBox="0 0 24 24" fill="white" width="15" height="15"><path d="M8.5 8.3c.1-.2.2-.4.3-.6.2-.4.3-.7.3-1.1 0-.6-.2-1.1-.6-1.5-.4-.4-.9-.6-1.6-.6H3v10h4.1c.7 0 1.2-.2 1.6-.5.4-.4.6-.9.6-1.5 0-.6-.2-1.1-.6-1.4-.3-.3-.8-.5-1.4-.6.4-.2.7-.4.9-.7zM5.2 5.4h1.7c.4 0 .7.1.9.2.2.1.3.3.3.6 0 .7-.4 1-.9 1.1H5.2V5.4zm2.2 6.8c-.3.2-.7.3-1.2.3H5.2v-2.5h1.9c.5 0 .9.1 1.2.3.3.2.4.6.4 1 0 .4-.1.8-.4 1.1zM19.8 8.6c-.5-.5-1.2-.8-2.1-.8-.7 0-1.3.2-1.8.5-.5.3-.8.7-1.1 1.2-.3.5-.4 1-.4 1.6h4.2c0-.5.2-1 .5-1.3.3-.3.8-.4 1.3-.4.5 0 .9.2 1.2.4.3.3.5.6.5 1.1 0 .4-.2.8-.5 1.2-.3.3-.8.6-1.4.8-.7.2-1.4.4-2.1.6-.7.2-1.2.5-1.6 1-.4.5-.6 1.1-.6 1.9 0 .7.2 1.3.6 1.8.4.5 1 .9 1.7 1.1.7.3 1.5.4 2.3.4 1 0 1.9-.2 2.7-.6.8-.4 1.4-1 1.8-1.7l-1.7-1c-.2.4-.6.8-1.1 1.1-.5.3-1.1.4-1.9.4-.7 0-1.2-.1-1.6-.3-.4-.2-.6-.5-.6-.9 0-.3.1-.6.3-.8.2-.2.5-.4 1-.6.4-.2.9-.3 1.5-.4.6-.2 1.2-.4 1.8-.7.6-.3 1.1-.6 1.5-1.2.4-.6.6-1.2.6-2 0-.7-.2-1.4-.6-1.8-.4-.5-.9-.9-1.6-1.1-.7-.3-1.5-.4-2.4-.4-.9 0-1.7.2-2.4.6-.7.4-1.3.9-1.7 1.6l1.7 1c.3-.6.8-.9 1.3-1.2.5-.3 1.1-.4 1.7-.4.7 0 1.2.1 1.6.4.4.2.6.6.6.9 0 .4-.1.7-.3.9-.2.2-.6.4-1.1.5-.6.2-1.2.4-1.8.6-.7.2-1.3.5-1.8.9-.5.4-.8.9-.9 1.6-.1.7.1 1.4.5 2.1.4.6 1 .9 1.8 1.1.8.2 1.7.3 2.6.3 1.1 0 2.1-.2 3-.6.8-.4 1.5-1 2-1.7l-1.7-1.1c-.2.4-.7.8-1.1 1-.5.3-1.2.4-2 .4-.7 0-1.3-.2-1.7-.4-.4-.2-.7-.6-.7-1.1 0-.3.1-.6.4-.8.3-.3.8-.5 1.4-.7.5-.2 1.1-.3 1.8-.5.7-.2 1.4-.4 2-.7.6-.3 1.1-.6 1.4-1 .3-.4.4-.8.4-1.3 0-.5-.1-1-.4-1.3-.3-.4-.7-.7-1.2-.9-.5-.2-1.1-.3-1.8-.3-.8 0-1.5.2-2.1.6-.6.4-1.1 1-1.3 1.8z"/></svg>
+              Behance
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT PANEL -->
+      <aside class="right-panel">
+        <!-- Active order status -->
+        <div class="card-sm" id="order-status-panel"></div>
+
+        <!-- Availability -->
+        <div class="card-sm">
+          <div class="card-title">Disponibilidad</div>
+          <div class="flex-between" style="margin-bottom:6px;">
+            <div style="display:flex;align-items:center;">
+              <div class="status-dot" id="avail-dot"></div>
+              <span id="avail-label" style="font-size:13px;font-weight:700;"></span>
+            </div>
+          </div>
+          <div style="font-size:20px;font-weight:800;color:var(--rm-text);"><span id="slots-avail"></span> <span style="font-size:12px;color:var(--rm-hint);font-weight:400;">slots disponibles</span></div>
+          <div class="progress-bar"><div class="progress-fill" id="slots-bar"></div></div>
+          <div style="font-size:11px;color:var(--rm-hint);margin-top:4px;">¡Agenda antes de que se llenen!</div>
+        </div>
+
+        <!-- Recent orders -->
+        <div class="card-sm" id="recent-orders-panel"></div>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<nav class="mobile-nav-bar">
+  <a href="dashboard.html" class="bn-item"><div class="bn-icon a"></div><div class="bn-label">Inicio</div></a>
+  <a href="portafolio.html" class="bn-item"><div class="bn-icon"></div><div class="bn-label">Portfolio</div></a>
+  <a href="comisiones.html" class="bn-item"><div class="bn-icon"></div><div class="bn-label">Pedidos</div></a>
+  <a href="carrito.html" class="bn-item"><div class="bn-icon"></div><div class="bn-label">Carrito</div></a>
+</nav>
+
+<style>
+.pay-icon-badge { padding: 8px 16px; border: 1px solid var(--rm-border); border-radius: var(--r-sm); font-size: 13px; font-weight: 600; color: var(--rm-muted); background: var(--rm-surface); }
+.pay-brand-badge { display:flex; align-items:center; gap:7px; padding:8px 14px; border:1px solid var(--rm-border); border-radius:var(--r-sm); font-size:13px; font-weight:600; color:var(--rm-muted); background:var(--rm-surface); }
+.social-pill { display:inline-flex; align-items:center; gap:7px; padding:8px 14px; background:var(--sc,#333); color:#fff; border-radius:20px; font-size:12px; font-weight:700; text-decoration:none; transition:opacity 0.15s; }
+.social-pill:hover { opacity:0.85; }
+.thumb-card { border-radius: var(--r-md); overflow: hidden; border: 1px solid var(--rm-border); cursor: pointer; transition: transform 0.15s, box-shadow 0.15s; }
+.thumb-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+.thumb-card img, .thumb-card .thumb-placeholder { width: 100%; height: 120px; object-fit: cover; display: block; }
+.thumb-placeholder { display: flex; align-items: center; justify-content: center; background: var(--rm-surface2); }
+.thumb-body { padding: 10px; background: var(--rm-surface); }
+</style>
+
+<script src="app.js"></script>
+<script>
+const user = APP.requireAuth();
+if (user) {
+  // Render layout
+  document.getElementById('sidebar-root').innerHTML = APP.renderSidebar('inicio');
+  document.getElementById('header-root').innerHTML = APP.renderHeader();
+
+  // Config
+  const cfg = APP.getConfig();
+  document.getElementById('welcome-title').textContent = cfg.heroTitle || 'Bienvenido';
+  document.getElementById('welcome-sub').textContent = cfg.heroSubtitle || '';
+  document.getElementById('avail-dot').className = 'status-dot' + (cfg.isOpen ? '' : ' red');
+  document.getElementById('avail-label').textContent = cfg.isOpen ? 'Comisiones abiertas' : 'Comisiones cerradas';
+  const pct = Math.round(((cfg.slotsTotal - cfg.slotsAvailable) / cfg.slotsTotal) * 100);
+  document.getElementById('slots-avail').textContent = cfg.slotsAvailable;
+  document.getElementById('slots-bar').style.width = pct + '%';
+
+  // Portfolio grid (first 3)
+  const portfolio = APP.getPortfolio().slice(0, 3);
+  document.getElementById('portfolio-grid').innerHTML = portfolio.length
+    ? portfolio.map(p => `
+      <div class="thumb-card" onclick="window.location='portafolio.html'">
+        ${p.image ? `<img src="${p.image}" alt="${p.title}" style="width:100%;height:120px;object-fit:cover;">` : `<div class="thumb-placeholder" style="height:120px;background:${p.bgColor||'var(--rm-surface2)'}"><div style="width:40px;height:40px;border-radius:8px;background:rgba(0,0,0,0.1);"></div></div>`}
+        <div class="thumb-body">
+          <div style="font-size:13px;font-weight:700;color:var(--rm-text);margin-bottom:4px;">${p.title}</div>
+          <span class="price-badge">desde ${APP.formatPrice(p.price)}</span>
+        </div>
+      </div>`).join('')
+    : '<div style="color:var(--rm-hint);font-size:13px;">No hay obras aún.</div>';
+
+  // Order status panel
+  const myOrders = APP.getMyOrders();
+  const activeOrder = myOrders.find(o => o.status !== 'delivered' && o.status !== 'cancelled');
+  const statusPanel = document.getElementById('order-status-panel');
+  if (activeOrder) {
+    const progress = { pending: 10, confirmed: 30, 'in-progress': 60, review: 85, delivered: 100 };
+    const pct2 = progress[activeOrder.status] || 10;
+    statusPanel.innerHTML = `
+      <div class="card-title">Estado de comisión</div>
+      <div style="display:flex;align-items:center;margin-bottom:8px;">
+        <div class="status-dot"></div>
+        <span style="font-size:13px;font-weight:700;">${activeOrder.statusLabel}</span>
+      </div>
+      <div style="font-size:13px;color:var(--rm-text);margin-bottom:2px;">${activeOrder.items.map(i=>i.name).join(', ')}</div>
+      <div style="font-size:11px;color:var(--rm-hint);margin-bottom:10px;">Pedido ${activeOrder.id} · ${APP.formatDate(activeOrder.createdAt)}</div>
+      <div class="progress-bar"><div class="progress-fill" style="width:${pct2}%;"></div></div>
+      <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--rm-hint);margin-top:4px;"><span>Inicio</span><span>Progreso</span><span>Entrega</span></div>`;
+  } else {
+    statusPanel.innerHTML = `
+      <div class="card-title">Sin comisión activa</div>
+      <div style="font-size:12px;color:var(--rm-muted);margin-bottom:12px;">¿Listo para crear algo único?</div>
+      <a href="comisiones.html"><button class="btn-primary btn-block">Ver comisiones →</button></a>`;
+  }
+
+  // Recent orders
+  const recentPanel = document.getElementById('recent-orders-panel');
+  if (myOrders.length) {
+    recentPanel.innerHTML = `<div class="card-title">Mis pedidos</div>` +
+      myOrders.slice(-3).reverse().map(o => `
+        <div class="order-row">
+          <span>${o.items[0]?.name||'Comisión'}</span>
+          <span class="price-badge">${APP.formatPrice(o.total)}</span>
+        </div>`).join('');
+  } else {
+    recentPanel.innerHTML = `<div class="card-title">Mis pedidos</div><div style="font-size:12px;color:var(--rm-hint);">No tienes pedidos aún.</div>`;
+  }
+}
+
+function closeSidebar() {
+  const sb = document.getElementById('sidebar');
+  const ov = document.getElementById('sb-overlay');
+  if (sb) sb.classList.remove('open');
+  if (ov) ov.classList.remove('open');
+}
+
+APP.toggleSidebar = function() {
+  const sb = document.getElementById('sidebar');
+  const ov = document.getElementById('sb-overlay');
+  if (sb) sb.classList.toggle('open');
+  if (ov) ov.classList.toggle('open');
+};
+</script>
+</body>
+</html>

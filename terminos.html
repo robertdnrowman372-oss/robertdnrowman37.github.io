@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Términos y Condiciones - PGW Funcional</title>
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: var(--rm-bg);
+    margin: 0;
+    padding: 0;
+}
+
+.main-area {
+    margin-left: var(--sidebar-w);
+    min-height: 100vh;
+    background: var(--rm-bg);
+}
+
+.content-scroll {
+    padding: 40px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.container {
+    background-color: #fff;
+    border-radius: 15px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+        .header {
+            background: linear-gradient(135deg, #f2cb02, #d93d67);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 300;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 40px 30px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+            background-color: #f8f8f8;
+            border-radius: 10px;
+            padding: 25px;
+            border-left: 5px solid #f2cb02;
+        }
+
+        .section h2 {
+            color: #d93d67;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .section h3 {
+            color: #333;
+            font-size: 1.3rem;
+            margin: 20px 0 10px 0;
+            font-weight: 500;
+        }
+
+        .section p, .section li {
+            margin-bottom: 12px;
+            font-size: 1rem;
+        }
+
+        .section ul, .section ol {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+
+        .section li {
+            margin-bottom: 8px;
+        }
+
+        .contact-section {
+            background-color: #d93d67;
+            color: white;
+            text-align: center;
+            padding: 30px;
+            border-radius: 10px;
+        }
+
+        .contact-section h2 {
+            color: white;
+            margin-bottom: 15px;
+        }
+
+        .contact-section p {
+            margin-bottom: 10px;
+        }
+
+        .contact-section a {
+            color: #f2cb02;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .contact-section a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 30px 20px;
+            }
+
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .content {
+                padding: 30px 20px;
+            }
+
+            .section {
+                padding: 20px;
+            }
+
+            .section h2 {
+                font-size: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+
+            .header h1 {
+                font-size: 1.8rem;
+            }
+
+            .section h2 {
+                font-size: 1.3rem;
+            }
+        }
+
+        /* Footer Styles */
+        .site-footer {
+            margin-top: 60px;
+            background: #1e1e1e;
+            color: #fff;
+            padding: 60px 0;
+            position: relative;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 30px;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 60px;
+            align-items: start;
+        }
+
+        .footer-left {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .footer-title {
+            color: #f2cb02;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin: 0;
+            text-align: left;
+        }
+
+        .reasons-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .reason-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(242, 203, 2, 0.1);
+            border-radius: 16px;
+            padding: 24px;
+            text-align: center;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .reason-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(242, 203, 2, 0.15);
+            border-color: rgba(242, 203, 2, 0.3);
+        }
+
+        .reason-icon {
+            font-size: 2.5rem;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .reason-card h4 {
+            color: #f2cb02;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin: 0 0 12px 0;
+        }
+
+        .reason-card p {
+            font-size: 0.9rem;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.8);
+            margin: 0;
+        }
+
+        .footer-right {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .footer-section h3 {
+            color: #d93d67;
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin: 0 0 20px 0;
+            text-align: left;
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 400;
+            transition: all 0.3s ease;
+            padding: 8px 0;
+            border-radius: 8px;
+            padding-left: 12px;
+        }
+
+        .footer-links a:hover {
+            color: #f2cb02;
+            background: rgba(242, 203, 2, 0.1);
+            transform: translateX(4px);
+        }
+
+        .social-links {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 400;
+            transition: all 0.3s ease;
+            padding: 12px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .social-link:hover {
+            color: #d93d67;
+            background: rgba(217, 61, 103, 0.1);
+            border-color: rgba(217, 61, 103, 0.3);
+            transform: translateX(4px);
+        }
+
+        .social-link svg {
+            flex-shrink: 0;
+            width: 20px;
+            height: 20px;
+        }
+
+        .footer-copyright {
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+        }
+
+        .footer-copyright p {
+            margin: 8px 0;
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.6);
+            font-weight: 400;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .footer-container {
+                gap: 40px;
+                padding: 0 25px;
+            }
+
+            .footer-title {
+                font-size: 1.6rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .footer-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                padding: 0 20px;
+            }
+
+            .reasons-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .reason-card {
+                padding: 20px;
+            }
+
+            .reason-icon {
+                font-size: 2rem;
+            }
+
+            .footer-right {
+                gap: 30px;
+            }
+
+            .site-footer {
+                padding: 40px 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .footer-container {
+                padding: 0 15px;
+            }
+
+            .reason-card {
+                padding: 16px;
+                text-align: left;
+            }
+
+            .reason-card h4 {
+                font-size: 1rem;
+            }
+
+            .reason-card p {
+                font-size: 0.85rem;
+            }
+
+            .footer-links a,
+            .social-link {
+                padding: 10px;
+                font-size: 0.9rem;
+            }
+
+            .footer-section h3 {
+                font-size: 1.1rem;
+            }
+
+            .footer-title {
+                font-size: 1.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="app-shell">
+  <div id="sidebar-root"></div>
+  <div class="sidebar-overlay" id="sb-overlay" onclick="closeSidebar()"></div>
+
+  <div class="main-area">
+    <div class="content-scroll">
+      <div class="container">
+        <div class="header">
+            <h1>Términos y Condiciones</h1>
+            <p>Plataforma de Comisiones de Ilustración Digital</p>
+        </div>
+
+        <div class="content">
+            <section class="section" id="introduccion">
+                <h2>1. Introducción</h2>
+                <p>Bienvenido a PGW Funcional, una plataforma dedicada a ofrecer servicios de comisiones de ilustración digital personalizada. Estos Términos y Condiciones regulan el uso de nuestro sitio web y los servicios que ofrecemos. Al acceder y utilizar nuestros servicios, usted acepta estar sujeto a estos términos. Si no está de acuerdo con alguna parte de estos términos, le recomendamos no utilizar nuestros servicios.</p>
+                <p>El propósito de esta plataforma es conectar a clientes con artistas talentosos para la creación de ilustraciones digitales únicas y personalizadas, facilitando un proceso transparente y profesional.</p>
+            </section>
+
+            <section class="section" id="descripcion-servicios">
+                <h2>2. Descripción de Servicios</h2>
+                <p>Nuestra plataforma ofrece servicios de comisiones de ilustración digital, donde los artistas crean obras personalizadas según las especificaciones proporcionadas por los clientes. Los servicios incluyen:</p>
+                <ul>
+                    <li>Ilustraciones digitales en diversos estilos (realista, caricatura, anime, etc.)</li>
+                    <li>Trabajos personalizados para uso personal o comercial limitado</li>
+                    <li>Proceso de revisión y aprobación del cliente</li>
+                    <li>Entrega de archivos digitales de alta resolución</li>
+                </ul>
+                <p>Todos los servicios se prestan de manera remota a través de nuestra plataforma web.</p>
+            </section>
+
+            <section class="section" id="compra-pago">
+                <h2>3. Condiciones de Compra y Pago</h2>
+                <h3>Métodos de Pago</h3>
+                <p>Aceptamos los siguientes métodos de pago seguros:</p>
+                <ul>
+                    <li>PayPal</li>
+                    <li>Mercado Pago</li>
+                    <li>Apple Pay</li>
+                </ul>
+                <h3>Pago Anticipado</h3>
+                <p>Se requiere un pago anticipado del 50% del costo total del proyecto antes de iniciar cualquier trabajo. El pago restante se realiza al completar la ilustración y antes de la entrega final.</p>
+                <h3>Validación</h3>
+                <p>Antes de comenzar el trabajo, realizaremos una validación de la información proporcionada por el cliente para asegurar que todas las especificaciones sean claras y factibles.</p>
+            </section>
+
+            <section class="section" id="cancelacion">
+                <h2>4. Política de Cancelación</h2>
+                <p>Entendemos que pueden surgir cambios en los planes del cliente. Nuestra política de cancelación es la siguiente:</p>
+                <ul>
+                    <li><strong>Antes del boceto inicial:</strong> Se permite la cancelación con reembolso parcial del 70% del pago anticipado realizado.</li>
+                    <li><strong>Después del boceto inicial:</strong> Una vez aprobado el boceto o iniciado el trabajo detallado, el pago es no reembolsable.</li>
+                </ul>
+                <p>Para solicitar una cancelación, debe contactarnos a través de los canales oficiales proporcionados en la sección de contacto.</p>
+            </section>
+
+            <section class="section" id="entrega-revisiones">
+                <h2>5. Entrega y Revisiones</h2>
+                <h3>Entrega</h3>
+                <p>La entrega de las ilustraciones se realiza de forma digital a través de nuestra plataforma o por correo electrónico, en formatos de alta resolución (PNG, JPEG, PDF, etc.) según las necesidades del cliente.</p>
+                <h3>Revisiones</h3>
+                <p>Cada comisión incluye hasta 3 rondas de revisiones gratuitas. Revisiones adicionales pueden incurrir en costos extra, los cuales serán acordados previamente con el cliente.</p>
+                <h3>Tiempo de Entrega</h3>
+                <p>El tiempo de entrega varía según la complejidad del proyecto, generalmente entre 1-4 semanas. Proporcionaremos una estimación precisa al aceptar la comisión.</p>
+            </section>
+
+            <section class="section" id="responsabilidades-usuario">
+                <h2>6. Responsabilidades del Usuario</h2>
+                <p>Para asegurar un proceso fluido y satisfactorio, los usuarios deben:</p>
+                <ul>
+                    <li>Proporcionar instrucciones claras, detalladas y completas sobre el proyecto deseado</li>
+                    <li>Responder a las comunicaciones del artista dentro de un plazo razonable (máximo 48 horas)</li>
+                    <li>Respetar los plazos de entrega acordados</li>
+                    <li>No solicitar contenido que viole derechos de autor o sea ilegal</li>
+                    <li>Mantener un comportamiento respetuoso y profesional durante toda la interacción</li>
+                </ul>
+            </section>
+
+            <section class="section" id="proteccion-datos">
+                <h2>7. Protección de Datos</h2>
+                <p>En cumplimiento con la Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP), nos comprometemos a proteger la privacidad y seguridad de sus datos personales.</p>
+                <ul>
+                    <li>Solo recopilamos los datos necesarios para prestar nuestros servicios (nombre, correo electrónico, información de contacto)</li>
+                    <li>No almacenamos información financiera o de pago en nuestros servidores</li>
+                    <li>Utilizamos medidas de seguridad técnicas y administrativas para proteger sus datos</li>
+                    <li>Sus datos no serán vendidos, alquilados o compartidos con terceros sin su consentimiento expreso</li>
+                </ul>
+                <p>Para más información sobre cómo manejamos sus datos, puede consultar nuestra Política de Privacidad.</p>
+            </section>
+
+            <section class="section" id="propiedad-intelectual">
+                <h2>8. Propiedad Intelectual</h2>
+                <p>En relación con la Ley Federal del Derecho de Autor, establecemos lo siguiente:</p>
+                <ul>
+                    <li>El artista retiene todos los derechos de autoría sobre la obra creada</li>
+                    <li>El cliente obtiene derechos de uso personal no exclusivo de la ilustración</li>
+                    <li>El cliente puede utilizar la ilustración para fines personales, pero no para reventa o distribución comercial sin autorización expresa</li>
+                    <li>Cualquier uso comercial requiere un acuerdo adicional y puede incurrir en costos adicionales</li>
+                </ul>
+                <p>El cliente es responsable de no utilizar la ilustración de manera que infrinja derechos de terceros.</p>
+            </section>
+
+            <section class="section" id="marco-legal">
+                <h2>9. Marco Legal</h2>
+                <p>Estos Términos y Condiciones se rigen por las leyes mexicanas, específicamente:</p>
+                <ul>
+                    <li><strong>Ley Federal de Protección al Consumidor:</strong> Garantiza derechos del consumidor en transacciones comerciales</li>
+                    <li><strong>Código de Comercio:</strong> Regula las actividades comerciales y contractuales</li>
+                    <li><strong>Ley Federal de Protección de Datos Personales en Posesión de los Particulares:</strong> Protege la privacidad de datos personales</li>
+                    <li><strong>Ley Federal del Derecho de Autor:</strong> Regula los derechos de propiedad intelectual</li>
+                </ul>
+                <p>Cualquier disputa que surja será resuelta en los tribunales competentes de México.</p>
+            </section>
+
+            <section class="contact-section">
+                <h2>10. Contacto</h2>
+                <p>Si tiene alguna pregunta sobre estos Términos y Condiciones o necesita asistencia, no dude en contactarnos:</p>
+                <p><strong>Correo electrónico:</strong> <a href="mailto:contacto@pgwfuncional.com">contacto@pgwfuncional.com</a></p>
+                <p><strong>Teléfono:</strong> +52 55 1234 5678</p>
+                <p><strong>Dirección:</strong> Ciudad de México, México</p>
+                <p>Estamos disponibles de lunes a viernes, de 9:00 AM a 6:00 PM (hora de México).</p>
+            </section>
+        </div>
+
+        <!-- Professional Footer -->
+        <footer class="site-footer">
+            <div class="footer-container">
+                <div class="footer-left">
+                    <h2 class="footer-title">¿Por qué nos eligen?</h2>
+                    <div class="reasons-grid">
+                        <div class="reason-card">
+                            <span class="reason-icon">🎨</span>
+                            <h4>Arte Personalizado</h4>
+                            <p>Ilustraciones únicas creadas específicamente para tus necesidades y visión.</p>
+                        </div>
+                        <div class="reason-card">
+                            <span class="reason-icon">⚡</span>
+                            <h4>Entrega Rápida</h4>
+                            <p>Proceso eficiente con tiempos de entrega realistas y comunicación constante.</p>
+                        </div>
+                        <div class="reason-card">
+                            <span class="reason-icon">💬</span>
+                            <h4>Atención Personalizada</h4>
+                            <p>Servicio al cliente dedicado con soporte durante todo el proceso creativo.</p>
+                        </div>
+                        <div class="reason-card">
+                            <span class="reason-icon">🔒</span>
+                            <h4>Seguridad y Confianza</h4>
+                            <p>Transacciones seguras y protección de datos personales garantizada.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="footer-right">
+                    <div class="footer-section">
+                        <h3>Enlaces Rápidos</h3>
+                        <ul class="footer-links">
+                            <li><a href="dashboard.html">Inicio</a></li>
+                            <li><a href="portafolio.html">Portafolio</a></li>
+                            <li><a href="comisiones.html">Comisiones</a></li>
+                            <li><a href="contacto.html">Contacto</a></li>
+                            <li><a href="terminos.html">Términos y Condiciones</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="footer-section">
+                        <h3>Redes Sociales</h3>
+                        <div class="social-links">
+                            <a href="https://www.instagram.com/robertomartinezilustrador03/" target="_blank" class="social-link">
+                                <svg viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                                </svg>
+                                Instagram
+                            </a>
+                            <a href="https://x.com/abyssdigitalcat" target="_blank" class="social-link">
+                                <svg viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.73-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                                </svg>
+                                Twitter / X
+                            </a>
+                            <a href="https://pin.it/12OpmbyIB" target="_blank" class="social-link">
+                                <svg viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.19 6.84 9.5-.09-.82-.17-2.08.04-2.97.18-.78 1.17-4.98 1.17-4.98s-.3-.6-.3-1.49c0-1.39.81-2.43 1.81-2.43.85 0 1.26.64 1.26 1.4 0 .86-.55 2.15-.83 3.34-.24 1.01.5 1.83 1.49 1.83 1.79 0 3.16-1.88 3.16-4.6 0-2.41-1.73-4.09-4.2-4.09-2.86 0-4.54 2.15-4.54 4.37 0 .86.33 1.78.75 2.28.08.1.09.19.07.29-.08.34-.27 1.07-.3 1.22-.05.21-.17.26-.39.16-1.45-.67-2.22-2.78-2.22-4.47 0-3.65 2.65-7 7.67-7 4.02 0 7.15 2.87 7.15 6.71 0 4.01-2.53 7.24-6.04 7.24-1.18 0-2.29-.61-2.67-1.34l-.72 2.74c-.26.99-.96 2.23-1.43 2.99.54.16 1.1.25 1.68.25 5.52 0 10-4.48 10-10S17.52 2 12 2z"/>
+                                </svg>
+                                Pinterest
+                            </a>
+                            <a href="https://www.behance.net/gallery/250764463/Portafolio-profesional" target="_blank" class="social-link">
+                                <svg viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M8.5 8.3c.1-.2.2-.4.3-.6.2-.4.3-.7.3-1.1 0-.6-.2-1.1-.6-1.5-.4-.4-.9-.6-1.6-.6H3v10h4.1c.7 0 1.2-.2 1.6-.5.4-.4.6-.9.6-1.5 0-.6-.2-1.1-.6-1.4-.3-.3-.8-.5-1.4-.6.4-.2.7-.4.9-.7zM5.2 5.4h1.7c.4 0 .7.1.9.2.2.1.3.3.3.6 0 .7-.4 1-.9 1.1H5.2V5.4zm2.2 6.8c-.3.2-.7.3-1.2.3H5.2v-2.5h1.9c.5 0 .9.1 1.2.3.3.2.4.6.4 1 0 .4-.1.8-.4 1.1zM19.8 8.6c-.5-.5-1.2-.8-2.1-.8-.7 0-1.3.2-1.8.5-.5.3-.8.7-1.1 1.2-.3.5-.4 1-.4 1.6h4.2c0-.5.2-1 .5-1.3.3-.3.8-.4 1.3-.4.5 0 .9.2 1.2.4.3.3.5.6.5 1.1 0 .4-.2.8-.5 1.2-.3.3-.8.6-1.4.8-.7.2-1.4.4-2.1.6-.7.2-1.2.5-1.6 1-.4.5-.6 1.1-.6 1.9 0 .7.2 1.3.6 1.8.4.5 1 .9 1.7 1.1.7.3 1.5.4 2.3.4 1 0 1.9-.2 2.7-.6.8-.4 1.4-1 1.8-1.7l-1.7-1c-.2.4-.6.8-1.1 1.1-.5.3-1.1.4-1.9.4-.7 0-1.2-.1-1.6-.3-.4-.2-.6-.5-.6-.9 0-.3.1-.6.3-.8.2-.2.5-.4 1-.6.4-.2.9-.3 1.5-.4.6-.2 1.2-.4 1.8-.7.6-.3 1.1-.6 1.5-1.2.4-.6.6-1.2.6-2 0-.7-.2-1.4-.6-1.8-.4-.5-.9-.9-1.6-1.1-.7-.3-1.5-.4-2.4-.4-.9 0-1.7.2-2.4.6-.7.4-1.3.9-1.7 1.6l1.7 1c.3-.6.8-.9 1.3-1.2.5-.3 1.1-.4 1.7-.4.7 0 1.2.1 1.6.4.4.2.6.6.6.9 0 .4-.1.7-.3.9-.2.2-.6.4-1.1.5-.6.2-1.2.4-1.8.6-.7.2-1.3.5-1.8.9-.5.4-.8.9-.9 1.6-.1.7.1 1.4.5 2.1.4.6 1 .9 1.8 1.1.8.2 1.7.3 2.6.3 1.1 0 2.1-.2 3-.6.8-.4 1.5-1 2-1.7l-1.7-1.1c-.2.4-.7.8-1.1 1-.5.3-1.2.4-2 .4-.7 0-1.3-.2-1.7-.4-.4-.2-.7-.6-.7-1.1 0-.3.1-.6.4-.8.3-.3.8-.5 1.4-.7.5-.2 1.1-.3 1.8-.5.7-.2 1.4-.4 2-.7.6-.3 1.1-.6 1.4-1 .3-.4.4-.8.4-1.3 0-.5-.1-1-.4-1.3-.3-.4-.7-.7-1.2-.9-.5-.2-1.1-.3-1.8-.3-.8 0-1.5.2-2.1.6-.6.4-1.1 1-1.3 1.8z"/>
+                                </svg>
+                                Behance
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-copyright">
+                <p>&copy; 2026 PGW Funcional - Roberto Martínez Ilustrador. Todos los derechos reservados.</p>
+                <p>Plataforma de comisiones de ilustración digital | Ciudad de México, México</p>
+            </div>
+        </footer>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script>
+  // Initialize app
+  APP.init();
+
+  // Render sidebar with 'terminos' as active
+  document.getElementById('sidebar-root').innerHTML = APP.renderSidebar('terminos');
+
+  // Sidebar toggle function
+  function closeSidebar() {
+    document.getElementById('sidebar').classList.remove('open');
+    document.getElementById('sb-overlay').classList.remove('visible');
+  }
+
+  // Make toggleSidebar available globally
+  window.APP = APP;
+</script>
+</body>
+</html></content>
+<parameter name="filePath">c:\Users\rober\Downloads\PGW Funcional\terminos.html

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Comisiones — Roberto Martínez Ilustrador</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="app-shell">
+  <div id="sidebar-root"></div>
+  <div class="sidebar-overlay" id="sb-overlay" onclick="closeSidebar()"></div>
+  <div class="main-area">
+    <div id="header-root"></div>
+    <div class="content-scroll">
+      <div class="main-col">
+        <div class="card">
+          <div class="page-title">Tipos de comisiones</div>
+          <div class="page-sub" style="margin-bottom:18px;">Elige el estilo que mejor se adapta a tu idea</div>
+          <div class="filter-row" style="margin-bottom:20px;" id="filter-row">
+            <div class="filter-chip active" onclick="filtrar('todos',this)">Todos</div>
+            <div class="filter-chip" onclick="filtrar('sketch',this)">Sketch</div>
+            <div class="filter-chip" onclick="filtrar('color',this)">Color</div>
+            <div class="filter-chip" onclick="filtrar('escena',this)">Escena</div>
+            <div class="filter-chip" onclick="filtrar('stickers',this)">Stickers</div>
+          </div>
+          <div class="grid-3" id="commissions-grid"></div>
+        </div>
+
+        <!-- FAQ -->
+        <div class="card">
+          <div class="card-title">Preguntas frecuentes</div>
+          <div class="grid-2" id="faq-grid">
+            <div style="padding:14px;background:var(--rm-surface2);border-radius:var(--r-md);"><div style="font-size:13px;font-weight:700;color:var(--rm-text);margin-bottom:4px;">¿Cuánto tiempo tarda?</div><div style="font-size:12px;color:var(--rm-muted);">Entre 3 y 14 días hábiles según el tipo seleccionado.</div></div>
+            <div style="padding:14px;background:var(--rm-surface2);border-radius:var(--r-md);"><div style="font-size:13px;font-weight:700;color:var(--rm-text);margin-bottom:4px;">¿Puedo pedir revisiones?</div><div style="font-size:12px;color:var(--rm-muted);">Sí, cada comisión incluye revisiones sin costo.</div></div>
+            <div style="padding:14px;background:var(--rm-surface2);border-radius:var(--r-md);"><div style="font-size:13px;font-weight:700;color:var(--rm-text);margin-bottom:4px;">¿En qué formato entrego?</div><div style="font-size:12px;color:var(--rm-muted);">PNG de alta resolución 300 DPI. PSD disponible por cargo extra.</div></div>
+            <div style="padding:14px;background:var(--rm-surface2);border-radius:var(--r-md);"><div style="font-size:13px;font-weight:700;color:var(--rm-text);margin-bottom:4px;">¿Uso comercial?</div><div style="font-size:12px;color:var(--rm-muted);">Uso personal incluido. Licencia comercial disponible por cargo adicional.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="right-panel">
+        <div class="card-sm" id="selection-panel">
+          <div class="card-title">Selección actual</div>
+          <div id="sel-empty" style="font-size:12px;color:var(--rm-hint);">Haz clic en "Agregar" en cualquier comisión.</div>
+          <div id="sel-info" style="display:none;">
+            <div class="order-row"><span>Tipo</span><span id="sel-name" style="font-weight:700;color:var(--rm-text);"></span></div>
+            <div class="order-row"><span>Precio</span><span class="price-badge" id="sel-price"></span></div>
+            <div class="order-row"><span>Entrega</span><span id="sel-days" style="color:var(--rm-muted);"></span></div>
+            <div class="order-row"><span>Revisiones</span><span id="sel-rev" style="color:var(--rm-muted);"></span></div>
+            <div class="divider"></div>
+            <button class="btn-primary btn-block" id="btn-add-cart">Agregar al carrito →</button>
+          </div>
+        </div>
+        <div class="card-sm">
+          <div class="card-title">Disponibilidad</div>
+          <div style="display:flex;align-items:center;margin-bottom:6px;">
+            <div class="status-dot" id="avail-dot"></div>
+            <span id="avail-label" style="font-size:13px;font-weight:700;"></span>
+          </div>
+          <div style="font-size:20px;font-weight:800;color:var(--rm-text);"><span id="slots"></span> <span style="font-size:12px;color:var(--rm-hint);font-weight:400;">slots disponibles</span></div>
+          <div class="progress-bar"><div class="progress-fill" id="slots-bar"></div></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<nav class="mobile-nav-bar">
+  <a href="dashboard.html" class="bn-item"><div class="bn-icon"></div><div class="bn-label">Inicio</div></a>
+  <a href="portafolio.html" class="bn-item"><div class="bn-icon"></div><div class="bn-label">Portfolio</div></a>
+  <a href="comisiones.html" class="bn-item"><div class="bn-icon a"></div><div class="bn-label">Comisiones</div></a>
+  <a href="carrito.html" class="bn-item"><div class="bn-icon"></div><div class="bn-label">Carrito</div></a>
+</nav>
+
+<script src="app.js"></script>
+<script>
+const user = APP.requireAuth();
+let selectedComm = null;
+let commissions = [];
+
+if (user) {
+  document.getElementById('sidebar-root').innerHTML = APP.renderSidebar('comisiones');
+  document.getElementById('header-root').innerHTML = APP.renderHeader();
+  const cfg = APP.getConfig();
+  const pct = Math.round(((cfg.slotsTotal - cfg.slotsAvailable) / cfg.slotsTotal) * 100);
+  document.getElementById('avail-dot').className = 'status-dot' + (cfg.isOpen ? '' : ' red');
+  document.getElementById('avail-label').textContent = cfg.isOpen ? 'Comisiones abiertas' : 'Comisiones cerradas';
+  document.getElementById('slots').textContent = cfg.slotsAvailable;
+  document.getElementById('slots-bar').style.width = pct + '%';
+  commissions = APP.getCommissions().filter(c => c.active);
+  renderCommissions(commissions);
+}
+
+function filtrar(cat, chip) {
+  document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+  chip.classList.add('active');
+  const filtered = cat === 'todos' ? commissions : commissions.filter(c => {
+    const n = c.name.toLowerCase();
+    if (cat === 'sketch') return n.includes('sketch');
+    if (cat === 'color') return n.includes('color');
+    if (cat === 'escena') return n.includes('detallada') || n.includes('escena');
+    if (cat === 'stickers') return n.includes('sticker');
+    return true;
+  });
+  renderCommissions(filtered);
+}
+
+function getCommissionImage(id) {
+  const images = {
+    'c1': 'Sketch.png',
+    'c2': 'Medio_cuerpo.jpg',
+    'c3': 'portada_libro.jpg',
+    'c4': 'full_color.jpg',
+    'c5': 'ilus_detallada.png',
+    'c6': 'stickers.png'
+  };
+  return images[id] || 'default.jpg';
+}
+
+function renderCommissions(list) {
+  document.getElementById('commissions-grid').innerHTML = list.map(c => `
+    <div class="comm-card" id="cc-${c.id}">
+      <div class="comm-img">
+        <img src="img/${getCommissionImage(c.id)}" alt="${c.name}" style="width:100%;height:100%;object-fit:cover;border-radius:10px;">
+      </div>
+      <div class="comm-body">
+        <h4>${c.name}</h4>
+        <p>${c.description}</p>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <span class="price-badge">desde ${APP.formatPrice(c.price)}</span>
+          <span style="font-size:11px;color:var(--rm-hint);">${c.deliveryDays} días</span>
+        </div>
+        <button class="btn-secondary" style="width:100%;font-size:12px;" onclick="seleccionar('${c.id}')">Seleccionar</button>
+      </div>
+    </div>`).join('') +
+    `<div class="comm-card" style="background:var(--rm-surface2);display:flex;align-items:center;justify-content:center;min-height:200px;">
+      <div style="text-align:center;padding:20px;">
+        <div style="font-size:28px;margin-bottom:8px;">✨</div>
+        <div style="font-size:13px;font-weight:700;color:var(--rm-text);margin-bottom:4px;">¿Algo especial?</div>
+        <div style="font-size:12px;color:var(--rm-muted);margin-bottom:12px;">Contáctame para algo único</div>
+        <a href="contacto.html"><button class="btn-secondary btn-sm">Contactar →</button></a>
+      </div>
+    </div>`;
+}
+
+function seleccionar(id) {
+  selectedComm = commissions.find(c => c.id === id);
+  if (!selectedComm) return;
+  document.querySelectorAll('.comm-card').forEach(c => c.classList.remove('selected'));
+  const el = document.getElementById('cc-' + id);
+  if (el) el.classList.add('selected');
+  document.getElementById('sel-empty').style.display = 'none';
+  document.getElementById('sel-info').style.display = 'block';
+  document.getElementById('sel-name').textContent = selectedComm.name;
+  document.getElementById('sel-price').textContent = '$' + selectedComm.price;
+  document.getElementById('sel-days').textContent = selectedComm.deliveryDays + ' días hábiles';
+  document.getElementById('sel-rev').textContent = selectedComm.revisions + ' revisiones incluidas';
+}
+
+document.getElementById('btn-add-cart').onclick = function() {
+  if (!selectedComm) return;
+  APP.addToCart({ name: selectedComm.name, price: selectedComm.price, commId: selectedComm.id, description: selectedComm.description });
+  APP.toast(`"${selectedComm.name}" agregado al carrito`, 'success');
+  document.getElementById('header-root').innerHTML = APP.renderHeader();
+  setTimeout(() => window.location.href = 'carrito.html', 800);
+};
+
+function closeSidebar() { const sb=document.getElementById('sidebar'); const ov=document.getElementById('sb-overlay'); if(sb)sb.classList.remove('open'); if(ov)ov.classList.remove('open'); }
+APP.toggleSidebar = function() { const sb=document.getElementById('sidebar'); const ov=document.getElementById('sb-overlay'); if(sb)sb.classList.toggle('open'); if(ov)ov.classList.toggle('open'); };
+</script>
+</body>
+</html>

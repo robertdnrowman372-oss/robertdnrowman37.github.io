@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Iniciar sesión — Roberto Martínez Ilustrador</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    body {
+      min-height: 100vh;
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: radial-gradient(circle at top left, rgba(245, 201, 89, 0.16), transparent 20%),
+                  radial-gradient(circle at bottom right, rgba(48, 33, 10, 0.10), transparent 18%),
+                  linear-gradient(180deg, #f6f2ec 0%, #e8e1d7 100%);
+      color: #1c1c21;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .auth-split {
+      display: flex;
+      min-height: 88vh;
+      width: min(1120px, calc(100% - 32px));
+      border-radius: 40px;
+      overflow: hidden;
+      box-shadow: 0 32px 80px rgba(33, 30, 25, 0.12);
+      background: #fff;
+    }
+    .auth-left {
+      flex: 1.05;
+      background: linear-gradient(135deg, #140f06 0%, #36290f 40%, #533c1d 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 64px 48px;
+      position: relative;
+      overflow: hidden;
+    }
+    .auth-left::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 22% 30%, rgba(255, 231, 165, 0.14), transparent 28%),
+                  radial-gradient(circle at 78% 18%, rgba(255, 255, 255, 0.08), transparent 20%);
+      pointer-events: none;
+    }
+    .auth-left::after {
+      content: '';
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.04);
+      top: 18%;
+      right: 18%;
+      filter: blur(18px);
+      pointer-events: none;
+    }
+    .auth-deco {
+      display: none;
+    }
+    .auth-brand {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      max-width: 340px;
+    }
+    .auth-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.12);
+      color: #ffe8a6;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+      backdrop-filter: blur(10px);
+    }
+    .auth-logo {
+      width: 110px;
+      height: 110px;
+      border-radius: 28px;
+      background: rgba(255,255,255,0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 26px;
+      border: 1px solid rgba(255,255,255,0.18);
+      box-shadow: 0 18px 32px rgba(0,0,0,0.16);
+      overflow: hidden;
+    }
+    .auth-logo img {
+      width: 74%;
+      height: 74%;
+      object-fit: contain;
+      display: block;
+    }
+    .auth-brand h1 {
+      font-size: 34px;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: -0.04em;
+      margin-bottom: 10px;
+      line-height: 1.05;
+    }
+    .auth-brand p {
+      font-size: 15px;
+      color: rgba(255,255,255,0.77);
+      max-width: 320px;
+      line-height: 1.75;
+      margin: 0 auto;
+    }
+    .auth-features {
+      margin-top: 40px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px 12px;
+      width: 100%;
+      max-width: 380px;
+    }
+    .auth-feat {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .feat-dot {
+      width: 10px;
+      height: 10px;
+      margin-top: 6px;
+      border-radius: 50%;
+      background: #ffd36a;
+      flex-shrink: 0;
+    }
+    .auth-feat span {
+      font-size: 13px;
+      color: rgba(255,255,255,0.82);
+      line-height: 1.6;
+    }
+
+    .auth-right {
+      flex: 0.95;
+      min-width: 380px;
+      background: #f8f4ef;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 42px;
+    }
+    .auth-form-wrap {
+      width: 100%;
+      max-width: 400px;
+      position: relative;
+      background: #ffffff;
+      border-radius: 34px;
+      padding: 34px;
+      box-shadow: 0 30px 80px rgba(39, 29, 20, 0.12);
+      border: 1px solid rgba(32, 22, 13, 0.07);
+    }
+    .auth-tabs {
+      display: flex;
+      gap: 0;
+      margin-bottom: 28px;
+      border-bottom: 1px solid rgba(34, 30, 24, 0.12);
+    }
+    .auth-tab {
+      flex: 1;
+      padding: 12px 0;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 700;
+      color: #7b7266;
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      transition: all 0.22s ease;
+    }
+    .auth-tab.active {
+      color: #b1681d;
+      border-bottom-color: #f3bd6b;
+    }
+    .auth-form { display: none; }
+    .auth-form.active { display: block; }
+    .auth-title {
+      font-size: 26px;
+      font-weight: 800;
+      color: #231f1a;
+      margin-bottom: 8px;
+    }
+    .auth-sub {
+      font-size: 14px;
+      color: #6f6962;
+      margin-bottom: 24px;
+      line-height: 1.7;
+    }
+    .form-group { margin-bottom: 18px; }
+    .form-label {
+      display: block;
+      margin-bottom: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #6f6962;
+    }
+    .form-input {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 18px;
+      border: 1px solid rgba(35, 31, 25, 0.16);
+      background: #fcfbf9;
+      color: #231f1a;
+      font-size: 14px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: inset 0 1px 2px rgba(0,0,0,0.04);
+    }
+    .form-input:focus {
+      outline: none;
+      border-color: rgba(241, 155, 56, 0.6);
+      box-shadow: 0 0 0 4px rgba(244, 166, 82, 0.12);
+    }
+    .btn-primary {
+      border-radius: 18px;
+      padding: 14px 18px;
+      font-size: 15px;
+      font-weight: 700;
+      box-shadow: 0 16px 32px rgba(240, 161, 44, 0.18);
+    }
+    .auth-action-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 14px;
+    }
+    .forgot-link {
+      color: #9f7b43;
+      font-size: 13px;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    .forgot-link:hover { color: #784d19; }
+    .auth-hint {
+      text-align: center;
+      font-size: 13px;
+      color: #7d756d;
+      margin-top: 22px;
+      line-height: 1.7;
+    }
+    .auth-hint a {
+      color: #b1681d;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .auth-hint a:hover { text-decoration: underline; }
+    .demo-creds {
+      background: #fff4d8;
+      border: 1px solid rgba(243, 190, 107, 0.55);
+      border-radius: 16px;
+      padding: 14px 16px;
+      font-size: 13px;
+      color: #7d5b18;
+      margin-bottom: 18px;
+    }
+    .demo-creds strong { color: #704605; }
+    @media (max-width: 1000px) {
+      .auth-split { flex-direction: column; min-height: auto; width: calc(100% - 24px); }
+      .auth-left { width: 100%; padding: 36px 28px; }
+      .auth-right { width: 100%; min-width: unset; padding: 32px 24px; }
+      .auth-split { border-radius: 28px; }
+    }
+    @media (max-width: 680px) {
+      .auth-left { display: none; }
+      .auth-right { padding: 28px 18px; }
+      .auth-form-wrap { padding: 28px; border-radius: 28px; }
+    }
+  </style>
+</head>
+<body>
+<div class="auth-split">
+  <div class="auth-left">
+    <div class="auth-brand">
+      <div class="auth-badge">Acceso para clientes</div>
+      <div class="auth-logo"><img src="img/logo marcapersonal.png" alt="Logo Roberto Martínez" /></div>
+      <h1>Bienvenido a tu espacio</h1>
+      <p>Gestiona tus encargos, revisa entregas y comunícate directamente con el artista desde un panel premium.</p>
+      <div class="auth-features">
+        <div class="auth-feat"><div class="feat-dot"></div><span>Estado claro de cada comisión</span></div>
+        <div class="auth-feat"><div class="feat-dot"></div><span>Entregas digitales seguras</span></div>
+        <div class="auth-feat"><div class="feat-dot"></div><span>Mensajes directos con el artista</span></div>
+        <div class="auth-feat"><div class="feat-dot"></div><span>Soporte rápido y confiable</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="auth-right">
+    <div class="auth-form-wrap">
+      <div class="auth-tabs">
+        <div class="auth-tab active" onclick="switchTab('login')">Iniciar sesión</div>
+        <div class="auth-tab" onclick="switchTab('register')">Crear cuenta</div>
+      </div>
+
+      <!-- LOGIN -->
+      <div class="auth-form active" id="form-login">
+        <div class="auth-title">Acceso seguro</div>
+        <div class="auth-sub">Accede a tu panel de cliente para gestionar pedidos, ver estados y enviar mensajes directamente al artista.</div>
+
+        <div class="demo-creds">
+          <strong>Admin:</strong> roberto@rmilustrador.com / admin1234
+        </div>
+
+        <div id="login-error" class="auth-error"></div>
+
+        <div class="form-group">
+          <label class="form-label">Correo electrónico</label>
+          <input type="email" id="login-email" class="form-input" placeholder="correo@ejemplo.com" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Contraseña</label>
+          <input type="password" id="login-pass" class="form-input" placeholder="••••••••" />
+        </div>
+        <div class="auth-action-row">
+          <a class="forgot-link" href="#">¿Olvidaste tu contraseña?</a>
+        </div>
+        <button class="btn-primary btn-block btn-lg" onclick="doLogin()">Iniciar sesión</button>
+        <div class="auth-hint">¿No tienes cuenta? <a onclick="switchTab('register')">Regístrate gratis</a></div>
+      </div>
+
+      <!-- REGISTER -->
+      <div class="auth-form" id="form-register">
+        <div class="auth-title">Crear cuenta</div>
+        <div class="auth-sub">Únete para solicitar ilustraciones personalizadas</div>
+        <div id="reg-error" class="auth-error"></div>
+        <div class="form-group">
+          <label class="form-label">Nombre completo</label>
+          <input type="text" id="reg-name" class="form-input" placeholder="Tu nombre" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Correo electrónico</label>
+          <input type="email" id="reg-email" class="form-input" placeholder="correo@ejemplo.com" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Contraseña</label>
+          <input type="password" id="reg-pass" class="form-input" placeholder="Mínimo 6 caracteres" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Confirmar contraseña</label>
+          <input type="password" id="reg-pass2" class="form-input" placeholder="Repite tu contraseña" />
+        </div>
+        <button class="btn-primary btn-block btn-lg" onclick="doRegister()">Crear cuenta</button>
+        <div class="auth-hint">¿Ya tienes cuenta? <a onclick="switchTab('login')" style="color:var(--rm-yellow-dark);cursor:pointer;font-weight:700;">Iniciar sesión</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script>
+// If already logged in, redirect
+const _u = APP.getCurrentUser();
+if (_u) window.location.href = 'dashboard.html';
+
+function switchTab(tab) {
+  document.querySelectorAll('.auth-tab').forEach((t,i) => t.classList.toggle('active', (tab==='login'&&i===0)||(tab==='register'&&i===1)));
+  document.getElementById('form-login').classList.toggle('active', tab==='login');
+  document.getElementById('form-register').classList.toggle('active', tab==='register');
+}
+
+function doLogin() {
+  const email = document.getElementById('login-email').value.trim();
+  const pass = document.getElementById('login-pass').value;
+  const err = document.getElementById('login-error');
+  if (!email || !pass) { err.style.display='block'; err.textContent='Por favor completa todos los campos.'; return; }
+  const res = APP.login(email, pass);
+  if (!res.ok) { err.style.display='block'; err.textContent=res.error; return; }
+  window.location.href = 'dashboard.html';
+}
+
+function doRegister() {
+  const name = document.getElementById('reg-name').value.trim();
+  const email = document.getElementById('reg-email').value.trim();
+  const pass = document.getElementById('reg-pass').value;
+  const pass2 = document.getElementById('reg-pass2').value;
+  const err = document.getElementById('reg-error');
+  if (!name||!email||!pass||!pass2) { err.style.display='block'; err.textContent='Completa todos los campos.'; return; }
+  if (pass.length < 6) { err.style.display='block'; err.textContent='La contraseña debe tener al menos 6 caracteres.'; return; }
+  if (pass !== pass2) { err.style.display='block'; err.textContent='Las contraseñas no coinciden.'; return; }
+  const res = APP.register(name, email, pass);
+  if (!res.ok) { err.style.display='block'; err.textContent=res.error; return; }
+  window.location.href = 'dashboard.html';
+}
+
+document.addEventListener('keydown', e => { if (e.key==='Enter') { if(document.getElementById('form-login').classList.contains('active')) doLogin(); else doRegister(); }});
+</script>
+</body>
+</html>

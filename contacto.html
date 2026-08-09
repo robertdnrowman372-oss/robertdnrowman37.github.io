@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contacto — Roberto Martínez Ilustrador</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="app-shell">
+  <div id="sidebar-root"></div>
+  <div class="sidebar-overlay" id="sb-overlay" onclick="closeSidebar()"></div>
+  <div class="main-area">
+    <div id="header-root"></div>
+    <div class="content-scroll">
+      <div class="main-col">
+        <div class="card">
+          <div class="page-title">Contacto</div>
+          <div class="page-sub" style="margin-bottom:20px;">Envíame un mensaje y te responderé a la brevedad</div>
+          <div id="contact-error" style="background:#FEE2E2;color:#7F1D1D;border:1px solid #FCA5A5;border-radius:var(--r-sm);padding:10px 14px;font-size:13px;margin-bottom:14px;display:none;"></div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label">Tu nombre *</label>
+              <input type="text" id="c-name" class="form-input" placeholder="Tu nombre completo" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Correo electrónico *</label>
+              <input type="email" id="c-email" class="form-input" placeholder="correo@ejemplo.com" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Asunto *</label>
+            <select id="c-subject" class="form-select">
+              <option value="">Selecciona un asunto</option>
+              <option value="Consulta sobre comisión">Consulta sobre comisión</option>
+              <option value="Estado de pedido">Estado de mi pedido</option>
+              <option value="Cotización especial">Cotización especial</option>
+              <option value="Colaboración">Colaboración o proyecto</option>
+              <option value="Problema con pago">Problema con pago</option>
+              <option value="Otro">Otro</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Mensaje *</label>
+            <textarea id="c-message" class="form-textarea" style="min-height:130px;" placeholder="Escribe tu mensaje aquí..."></textarea>
+          </div>
+          <button class="btn-primary btn-lg" onclick="enviarMensaje()">Enviar mensaje ✉</button>
+        </div>
+      </div>
+
+      <aside class="right-panel">
+        <div class="card-sm">
+          <div class="card-title">Redes sociales</div>
+          <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
+            <a href="https://www.instagram.com/robertomartinezilustrador03/" target="_blank" class="social-link social-link-icon" title="Instagram">
+              <span class="social-icon" style="background:radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);">
+                <svg viewBox="0 0 24 24" fill="white" width="14" height="14"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+              </span>
+            </a>
+            <a href="https://x.com/abyssdigitalcat" target="_blank" class="social-link social-link-icon" title="X / Twitter">
+              <span class="social-icon" style="background:#000000;">
+                <svg viewBox="0 0 24 24" fill="white" width="14" height="14"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.73-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+              </span>
+            </a>
+            <a href="https://pin.it/12OpmbyIB" target="_blank" class="social-link social-link-icon" title="Pinterest">
+              <span class="social-icon" style="background:#BD081C;">
+                <svg viewBox="0 0 24 24" fill="white" width="14" height="14"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.19 6.84 9.5-.09-.82-.17-2.08.04-2.97.18-.78 1.17-4.98 1.17-4.98s-.3-.6-.3-1.49c0-1.39.81-2.43 1.81-2.43.85 0 1.26.64 1.26 1.4 0 .86-.55 2.15-.83 3.34-.24 1.01.5 1.83 1.49 1.83 1.79 0 3.16-1.88 3.16-4.6 0-2.41-1.73-4.09-4.2-4.09-2.86 0-4.54 2.15-4.54 4.37 0 .86.33 1.78.75 2.28.08.1.09.19.07.29-.08.34-.27 1.07-.3 1.22-.05.21-.17.26-.39.16-1.45-.67-2.22-2.78-2.22-4.47 0-3.65 2.65-7 7.67-7 4.02 0 7.15 2.87 7.15 6.71 0 4.01-2.53 7.24-6.04 7.24-1.18 0-2.29-.61-2.67-1.34l-.72 2.74c-.26.99-.96 2.23-1.43 2.99.54.16 1.1.25 1.68.25 5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg>
+              </span>
+            </a>
+            <a href="https://www.behance.net/gallery/250764463/Portafolio-profesional" target="_blank" class="social-link social-link-icon" title="Behance">
+              <span class="social-icon" style="background:#1769FF;">
+                <svg viewBox="0 0 24 24" fill="white" width="14" height="14"><path d="M8.5 8.3c.1-.2.2-.4.3-.6.2-.4.3-.7.3-1.1 0-.6-.2-1.1-.6-1.5-.4-.4-.9-.6-1.6-.6H3v10h4.1c.7 0 1.2-.2 1.6-.5.4-.4.6-.9.6-1.5 0-.6-.2-1.1-.6-1.4-.3-.3-.8-.5-1.4-.6.4-.2.7-.4.9-.7zM5.2 5.4h1.7c.4 0 .7.1.9.2.2.1.3.3.3.6 0 .7-.4 1-.9 1.1H5.2V5.4zm2.2 6.8c-.3.2-.7.3-1.2.3H5.2v-2.5h1.9c.5 0 .9.1 1.2.3.3.2.4.6.4 1 0 .4-.1.8-.4 1.1zM19.8 8.6c-.5-.5-1.2-.8-2.1-.8-.7 0-1.3.2-1.8.5-.5.3-.8.7-1.1 1.2-.3.5-.4 1-.4 1.6h4.2c0-.5.2-1 .5-1.3.3-.3.8-.4 1.3-.4.5 0 .9.2 1.2.4.3.3.5.6.5 1.1 0 .4-.2.8-.5 1.2-.3.3-.8.6-1.4.8-.7.2-1.4.4-2.1.6-.7.2-1.2.5-1.6 1-.4.5-.6 1.1-.6 1.9 0 .7.2 1.3.6 1.8.4.5 1 .9 1.7 1.1.7.3 1.5.4 2.3.4 1 0 1.9-.2 2.7-.6.8-.4 1.4-1 1.8-1.7l-1.7-1c-.2.4-.6.8-1.1 1.1-.5.3-1.1.4-1.9.4-.7 0-1.2-.1-1.6-.3-.4-.2-.6-.5-.6-.9 0-.3.1-.6.3-.8.2-.2.5-.4 1-.6.4-.2.9-.3 1.5-.4.6-.2 1.2-.4 1.8-.7.6-.3 1.1-.6 1.5-1.2.4-.6.6-1.2.6-2 0-.7-.2-1.4-.6-1.8-.4-.5-.9-.9-1.6-1.1-.7-.3-1.5-.4-2.4-.4-.9 0-1.7.2-2.4.6-.7.4-1.3.9-1.7 1.6l1.7 1c.3-.6.8-.9 1.3-1.2.5-.3 1.1-.4 1.7-.4.7 0 1.2.1 1.6.4.4.2.6.6.6.9 0 .4-.1.7-.3.9-.2.2-.6.4-1.1.5-.6.2-1.2.4-1.8.6-.7.2-1.3.5-1.8.9-.5.4-.8.9-.9 1.6-.1.7.1 1.4.5 2.1.4.6 1 .9 1.8 1.1.8.2 1.7.3 2.6.3 1.1 0 2.1-.2 3-.6.8-.4 1.5-1 2-1.7l-1.7-1.1c-.2.4-.7.8-1.1 1-.5.3-1.2.4-2 .4-.7 0-1.3-.2-1.7-.4-.4-.2-.7-.6-.7-1.1 0-.3.1-.6.4-.8.3-.3.8-.5 1.4-.7.5-.2 1.1-.3 1.8-.5.7-.2 1.4-.4 2-.7.6-.3 1.1-.6 1.4-1 .3-.4.4-.8.4-1.3 0-.5-.1-1-.4-1.3-.3-.4-.7-.7-1.2-.9-.5-.2-1.1-.3-1.8-.3-.8 0-1.5.2-2.1.6-.6.4-1.1 1-1.3 1.8z"/></svg>
+              </span>
+            </a>
+          </div>
+        </div>
+        <style>
+          .social-link-icon { display:inline-flex; align-items:center; justify-content:center; padding:0; }
+          .social-link-icon:hover { opacity:0.8; }
+          .social-icon { width:36px; height:36px; border-radius:10px; display:flex; align-items:center; justify-content:center; flex-shrink:0; box-shadow: 0 6px 16px rgba(0,0,0,0.08); }
+        </style>
+        <div class="card-sm">
+          <div class="card-title">Tiempo de respuesta</div>
+          <div style="font-size:22px;font-weight:800;color:var(--rm-text);">24–48 h</div>
+          <div style="font-size:12px;color:var(--rm-muted);margin-top:4px;">Lunes a viernes, horario CDMX</div>
+        </div>
+        <div class="card-sm">
+          <div class="card-title">¿Listo para pedir?</div>
+          <div style="font-size:12px;color:var(--rm-muted);margin-bottom:12px;">Si ya sabes lo que quieres, puedes solicitar una comisión directamente.</div>
+          <a href="comisiones.html"><button class="btn-primary btn-block">Ver comisiones →</button></a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<!-- Success modal -->
+<div class="modal-overlay" id="sent-modal">
+  <div class="modal-box" style="text-align:center;">
+    <div style="font-size:56px;margin-bottom:12px;">✉️</div>
+    <div style="font-size:22px;font-weight:800;color:var(--rm-text);margin-bottom:8px;">¡Mensaje enviado!</div>
+    <div style="font-size:13px;color:var(--rm-muted);margin-bottom:24px;line-height:1.6;">Roberto recibirá tu mensaje y te responderá en 24–48 horas. ¡Gracias por contactarnos!</div>
+    <button class="btn-primary btn-block btn-lg" onclick="document.getElementById('sent-modal').classList.remove('open');">Aceptar</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script>
+const user = APP.requireAuth();
+if (user) {
+  document.getElementById('sidebar-root').innerHTML = APP.renderSidebar('contacto');
+  document.getElementById('header-root').innerHTML = APP.renderHeader();
+  document.getElementById('c-name').value = user.name || '';
+  document.getElementById('c-email').value = user.email || '';
+}
+
+function enviarMensaje() {
+  const name = document.getElementById('c-name').value.trim();
+  const email = document.getElementById('c-email').value.trim();
+  const subject = document.getElementById('c-subject').value;
+  const message = document.getElementById('c-message').value.trim();
+  const err = document.getElementById('contact-error');
+  if (!name || !email || !subject || !message) {
+    err.style.display='block'; err.textContent='Por favor completa todos los campos.'; return;
+  }
+  err.style.display='none';
+  APP.sendMessage({ name, email, subject, message, userId: user?.id });
+  document.getElementById('c-message').value = '';
+  document.getElementById('c-subject').value = '';
+  document.getElementById('sent-modal').classList.add('open');
+}
+
+function closeSidebar() { const sb=document.getElementById('sidebar'); const ov=document.getElementById('sb-overlay'); if(sb)sb.classList.remove('open'); if(ov)ov.classList.remove('open'); }
+APP.toggleSidebar = function() { const sb=document.getElementById('sidebar'); const ov=document.getElementById('sb-overlay'); if(sb)sb.classList.toggle('open'); if(ov)ov.classList.toggle('open'); };
+</script>
+</body>
+</html>
